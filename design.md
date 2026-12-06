@@ -8,7 +8,7 @@ metadata:
   brand_source: "https://www.instagram.com/luxtonfloralco"
 ---
 
-# Luxton Floral Co. — Design Specification (`design.md`)
+# Luxton Floral Co. Design Specification (`design.md`)
 
 Grounded directly in the authoritative visual system, typography, spacing scale, grid, and restraint discipline of [`vercel.com/design.md`](https://vercel.com/design.md) and its published foundation stylesheet [`assets/vercel-brand.css`](assets/vercel-brand.css).
 
@@ -41,7 +41,7 @@ Grounded directly in the authoritative visual system, typography, spacing scale,
 - **Scale:** Hero `h1` `64px/64px` desktop (`40px/42px` mobile) at `--vbg-weight-heading` and `-0.06em` tracking. Section `h2` `48px–52px` desktop (`32px` mobile). Body `16px/24px` (`60–68ch`).
 - **Layout:** `1400px` max width, `24px` side margins (`20px` on narrow mobile), 12 columns desktop / 6 tablet / 4 mobile, `24px` gutters. Section padding `96px` desktop / `64px` mobile.
 - **Proof and organization:**
-  - State key studio proof once at full scale in `.vbg-stat-strip` (`10 years`, `4 seasons`, `2027`).
-  - Present the four seasonal releases in an asymmetric hairline-ruled grid (no cards around items; **Spring 2027** spans 7 columns with inaugural context; **Summer**, **Autumn**, and **Winter** occupy balanced ruled cells with zero accidental empty rectangles).
+  - State key studio proof once at full scale (`3` Signature Collections, `4` Seasonal Edits, `2027` Stanton, Texas).
+  - Present the 3 Signature Collections and 4 Seasonal Edits in hairline-ruled grids (no cards around items) backed by `data/calendar-2027.js` alongside the filterable 12-month 2027 Floral Calendar ledger.
   - Use `.vbg-band[data-tone="contrast"]` for the verbatim founder introduction (with `-0.4em` hanging opening curly quotation mark) beside the semantic studio details table.
 - **Copy and restraint:** Zero em dashes, zero all-caps tracked eyebrows, zero decorative pills/badges, zero icon tiles, zero gradients (except a subtle fading 1px hairline), zero drop shadows, zero scroll animations, zero hype adjectives.
