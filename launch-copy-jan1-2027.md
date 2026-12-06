@@ -51,13 +51,13 @@ To preview the January 1 experience on any date, append `?promo=jan1` to the sit
 https://sanchezthecoder.github.io/luxton-floral-co/?promo=jan1
 ```
 
-In this static preview, entries and sequential codes are saved in each visitor's own browser local storage. Before January 1, 2027 goes live to customers, connect a shared form backend (such as Formspree, a Cloudflare Worker, or a Google Sheet webhook) so Luxton Floral Co. receives every signup in one shared list and issues globally unique `BLOOM-001`, `BLOOM-002`, `BLOOM-003` codes across visitors.
+In this static preview, entries and sequential codes are saved in each visitor's own browser local storage. Before January 1, 2027 goes live to customers, connect a shared form backend (such as Formspree, a Cloudflare Worker, or a Google Sheet webhook) so Brooke Luxton receives every signup in one shared list and issues globally unique `BLOOM-001`, `BLOOM-002`, `BLOOM-003` codes across visitors.
 
-## Open confirmation for Luxton Floral Co.
+## Open confirmation for Brooke Luxton
 
 The client notes list two different date sets for **The Winter Heirloom** (The Winter Wreath Collection).
 
 - **2027 Floral Calendar section:** Preorders Open November 8, Pickup & Delivery December 3–4.
 - **Signature Collections section:** Preorders Open November 5, Pickup & Delivery November 26–27.
 
-The site currently uses **November 8** and **December 3–4** from the 2027 Floral Calendar. If the studio prefers **November 5** and **November 26–27**, update the `winter-heirloom` entry in `data/calendar-2027.js` plus its two static HTML fallback copies in `index.html` (under `#signature` and `#calendar`).
+The site currently uses **November 8** and **December 3–4** from the 2027 Floral Calendar. If Brooke prefers **November 5** and **November 26–27**, update the `winter-heirloom` entry in `data/calendar-2027.js` plus its two static HTML fallback copies in `index.html` (under `#signature` and `#calendar`).

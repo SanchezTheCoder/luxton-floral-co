@@ -14,7 +14,7 @@ Grounded directly in the authoritative visual system, typography, spacing scale,
 
 ## Brand facts (strictly verified)
 
-- **Studio:** Luxton Floral Co. (`@luxtonfloralco`, `https://www.instagram.com/luxtonfloralco/`)
+- **Studio:** Luxton Floral Co. (`@luxtonfloralco`, `https://www.instagram.com/luxtonfloralco/`), founded by Brooke Luxton
 - **Tagline:** Seasonal blooms. Intentional design. Limited releases. An independent floral studio.
 - **Location:** Stanton, Texas (West Texas, `32.1296° N, 101.7890° W`)
 - **Background:** Floral design background and a decade spent in weddings and events.
