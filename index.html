@@ -78,7 +78,7 @@
   <link rel="preload" href="assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cormorant-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="styles.css?v=22" rel="stylesheet">
+  <link href="styles.css?v=23" rel="stylesheet">
 </head>
 <body class="vbg-report vbg-custom-page">
   <a class="vbg-skip-link" href="#main">Skip to content</a>
@@ -102,6 +102,12 @@
       <picture>
         <img src="assets/stanton-window.webp" alt="Peach garden roses, burgundy cosmos and grasses in a clay jar by a window overlooking cotton fields." width="1672" height="941" fetchpriority="high">
       </picture>
+      <div class="cover-controls" role="group" aria-label="Studio photographs" hidden>
+        <span aria-live="polite" aria-atomic="true">At the window</span>
+        <button type="button" aria-label="Previous photograph" data-direction="-1">←</button>
+        <span class="cover-position" aria-hidden="true">01 / 04</span>
+        <button type="button" aria-label="Next photograph" data-direction="1">→</button>
+      </div>
       <header>
         <nav aria-label="Primary">
           <a href="#signature">Collections</a>
@@ -115,7 +121,10 @@
         <p class="vbg-custom-opening">Stanton, Texas <span>Opening 2027</span></p>
         <p class="cover-line">Seasonal flowers <em>for West Texas.</em></p>
         <p id="next-release">Valentine’s Day preorders open January 18, 2027.</p>
-        <a href="#signature">Explore collections</a>
+        <div class="cover-actions">
+          <a href="#signature">Explore collections</a>
+          <a href="#by-date" class="by-date-link" hidden>Find by date</a>
+        </div>
       </div>
     </section>
 
@@ -241,6 +250,13 @@
     </dialog>
 
     <section id="calendar" aria-labelledby="calendar-heading">
+      <div id="by-date" class="vbg-custom-container" hidden>
+        <div>
+          <h2>Flowers <em>by date</em></h2>
+          <p>Find the closest pickup dates for a birthday, anniversary or a day all your own.</p>
+        </div>
+        <div id="gift-guide" hidden></div>
+      </div>
       <div class="vbg-custom-container vbg-custom-almanac">
         <div>
           <h2 id="calendar-heading">The 2027 <em>Calendar</em></h2>
@@ -435,6 +451,8 @@
   </footer>
 
   <script src="data/calendar-2027.js?v=6"></script>
+  <script src="gift-guide.js?v=1"></script>
+  <script src="cover.js?v=1"></script>
   <script>
     (function () {
       const data = window.LUXTON_2027 || null;
@@ -489,6 +507,15 @@
         window.addEventListener("resize", update);
       }
 
+      function thumbnail(id, large = false) {
+        const image = new Image();
+        image.alt = "";
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.src = "assets/thumbs/" + id + (large ? "-384" : "") + ".webp";
+        return image;
+      }
+
       function setupCollections() {
         const track = document.getElementById("signature-grid");
         const pager = document.querySelector(".vbg-custom-pager");
@@ -498,18 +525,16 @@
         const occasions = document.querySelector(".occasions");
         const choices = Array.from(occasions.querySelectorAll("button"));
         const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-        function selectSlide(slide) {
+        function selectSlide(slide, instant = false) {
           const offset = slide.getBoundingClientRect().left - track.getBoundingClientRect().left;
           track.scrollTo({
             left: track.scrollLeft + offset - (track.clientWidth - slide.offsetWidth) / 2,
-            behavior: reduceMotion.matches ? "instant" : "smooth"
+            behavior: instant || reduceMotion.matches ? "instant" : "smooth"
           });
         }
         choices.forEach((button, index) => {
           const slide = document.getElementById(button.getAttribute("aria-controls"));
-          const preview = slide.querySelector("img").cloneNode();
-          preview.alt = "";
-          button.prepend(preview);
+          button.prepend(thumbnail(slide.id));
           button.addEventListener("click", () => selectSlide(slide));
           button.addEventListener("keydown", event => {
             if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -564,6 +589,17 @@
         next.addEventListener("click", () => move(1));
         track.addEventListener("scroll", sync, { passive: true });
         window.addEventListener("resize", sync);
+        // WebKit can leave a linked slide just peeking out from behind the first.
+        function revealLinkedSlide() {
+          const slide = slides.find(item => item.id === location.hash.slice(1));
+          if (slide) selectSlide(slide, true);
+        }
+        window.addEventListener("load", () => requestAnimationFrame(revealLinkedSlide));
+        window.addEventListener("hashchange", revealLinkedSlide);
+        document.addEventListener("click", event => {
+          const link = event.target.closest("a[href^='#']");
+          if (link && link.hash === location.hash) requestAnimationFrame(revealLinkedSlide);
+        });
         pager.hidden = false;
         sync();
       }
@@ -788,8 +824,7 @@
             const actions = el("span", "release-actions");
             actions.append(link, saveDateButton(release));
             note.append(actions);
-            const preview = document.getElementById(release.id).querySelector("img").cloneNode();
-            preview.alt = "";
+            const preview = thumbnail(release.id, !preorders);
             const panel = el("div", "vbg-custom-release");
             if (preorders) summary.append(preview);
             else panel.append(preview);

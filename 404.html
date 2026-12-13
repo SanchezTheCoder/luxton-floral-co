@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found | Luxton Floral Co.</title>
+  <link rel="icon" type="image/png" href="/luxton-floral-co/assets/icon.png">
+  <link rel="stylesheet" href="/luxton-floral-co/styles.css?v=23">
+  <style>
+    main {
+      display: grid;
+      grid-template-columns: 44% 56%;
+      grid-template-rows: auto 1fr;
+      min-height: 100svh;
+      background: var(--linen);
+      text-align: center;
+    }
+    header {
+      padding: clamp(20px, 6svh, 72px) 16px;
+    }
+    header a {
+      display: inline-block;
+      font: 500 clamp(34px, 4.7vw, 78px)/1.15 var(--serif);
+      letter-spacing: -.055em;
+      text-decoration: none;
+    }
+    picture {
+      grid-area: 1 / 2 / 3 / 3;
+      position: relative;
+    }
+    main picture img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-position: 86% center;
+    }
+    section {
+      align-self: center;
+      padding: 24px 6% clamp(44px, 14svh, 180px);
+    }
+    .vbg-custom-page section h1 {
+      font-size: clamp(46px, 6.4vw, 104px);
+      font-weight: 400;
+      line-height: .96;
+      margin-block: 16px 40px;
+    }
+    h1 em { display: block; }
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      font-size: 15px;
+    }
+    nav a {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+    }
+    .vbg-custom-page nav .vbg-custom-pill {
+      text-transform: none;
+      letter-spacing: .025em;
+      font-size: 15px;
+      background: var(--ink);
+    }
+    .vbg-custom-page nav .vbg-custom-pill:hover { background: var(--olive); }
+    @media (max-width: 760px) and (orientation: portrait), (max-width: 520px) {
+      main {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto clamp(170px, 40svh, 86vw) 1fr;
+      }
+      header { padding-block: 18px; }
+      header a { font-size: clamp(36px, 11vw, 64px); }
+      picture { grid-area: 2 / 1; }
+      section { padding: 24px 16px; }
+      .vbg-custom-page section h1 { margin-block: 10px 24px; }
+      h1 em { display: inline; }
+    }
+    @media (max-height: 500px) and (min-width: 521px) {
+      header { padding-block: 12px; }
+      section { padding-block: 0 10px; }
+      .vbg-custom-page section h1 { margin-block: 6px 16px; font-size: 38px; }
+    }
+  </style>
+</head>
+<body class="vbg-custom-page">
+  <main>
+    <header><a href="/luxton-floral-co/">Luxton <em>Floral Co.</em></a></header>
+    <picture>
+      <img src="/luxton-floral-co/assets/stanton-window.webp" width="1672" height="941" alt="Peach roses in a clay jar by a West Texas window.">
+    </picture>
+    <section>
+      <h1>Page <em>not found</em></h1>
+      <nav aria-label="Studio links">
+        <a class="vbg-custom-pill" href="/luxton-floral-co/">Back to home</a>
+        <a href="/luxton-floral-co/#calendar">View the floral calendar</a>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
