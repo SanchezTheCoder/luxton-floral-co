@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Geist:wght@400..600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
   <link href="assets/vercel-brand.css?v=5" rel="stylesheet">
-  <link href="styles.css?v=18" rel="stylesheet">
+  <link href="styles.css?v=19" rel="stylesheet">
 </head>
 <body class="vbg-report vbg-custom-page">
   <a class="vbg-skip-link" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
   <main id="main">
     <section class="vbg-custom-hero" aria-labelledby="hero-heading">
       <picture>
-        <img src="assets/stanton-window.webp" alt="Peach garden roses, burgundy cosmos and grasses in a clay jar by a window overlooking cotton fields." fetchpriority="high">
+        <img src="assets/stanton-window.webp" alt="Peach garden roses, burgundy cosmos and grasses in a clay jar by a window overlooking cotton fields." width="1672" height="941" fetchpriority="high">
       </picture>
       <header>
         <nav aria-label="Primary">
@@ -49,18 +49,19 @@
       </header>
       <h1 id="hero-heading">Luxton <em>Floral Co.</em></h1>
       <div class="vbg-custom-hero-copy">
-        <p class="vbg-custom-opening">Stanton, Texas &nbsp; · &nbsp; Opening 2027</p>
-        <p class="cover-line">Seasonal flowers for West Texas.</p>
-        <a href="#signature">Explore the collections</a>
+        <p class="vbg-custom-opening">Stanton, Texas <span>Opening 2027</span></p>
+        <p class="cover-line">Seasonal flowers <em>for West Texas.</em></p>
+        <a href="#signature">Explore collections</a>
       </div>
     </section>
 
     <nav class="vbg-custom-jumps" aria-label="Jump to section" hidden>
+      <a class="jump-home" href="#main" aria-label="Luxton Floral Co. — back to top">Luxton <em>Floral Co.</em></a>
       <a href="#signature">Collections</a>
       <a href="#edits">Edits</a>
       <a href="#calendar">Calendar</a>
       <a href="#studio">Studio</a>
-      <a href="#floral-list">Join</a>
+      <a href="#floral-list">Join<span class="jump-list"> the Floral List</span></a>
     </nav>
 
     <section id="signature" class="vbg-custom-container" aria-labelledby="signature-heading">
@@ -113,27 +114,35 @@
       <div id="edits-grid" class="vbg-custom-gallery">
         <article id="ranunculus-edit">
           <img src="assets/ranunculus-edit.webp?v=9" alt="Sunlit apricot ranunculus on slender green stems" loading="lazy" width="1024" height="1536">
-          <h3>The Ranunculus Edit</h3>
-          <p>Preorders open <span>February 19</span></p>
-          <small>Pickup &amp; delivery <span>March 12–13</span></small>
+          <div class="edit-note">
+            <h3>The Ranunculus Edit</h3>
+            <p>Preorders open <span>February 19</span></p>
+            <small>Pickup &amp; delivery <span>March 12–13</span></small>
+          </div>
         </article>
         <article id="tulip-edit">
           <img src="assets/tulip-edit.webp?v=9" alt="Five peach tulips on linen and sunlit oak" loading="lazy" width="1024" height="1536">
-          <h3>The Tulip Edit</h3>
-          <p>Preorders open <span>March 12</span></p>
-          <small>Pickup &amp; delivery <span>April 2–3</span></small>
+          <div class="edit-note">
+            <h3>The Tulip Edit</h3>
+            <p>Preorders open <span>March 12</span></p>
+            <small>Pickup &amp; delivery <span>April 2–3</span></small>
+          </div>
         </article>
         <article id="peony-edit">
           <img src="assets/peony-edit.webp?v=9" alt="An open ivory peony with a blush bud in dappled light" loading="lazy" width="1024" height="1536">
-          <h3>The Peony Edit</h3>
-          <p>Preorders open <span>May 14</span></p>
-          <small>Pickup &amp; delivery <span>June 4–5</span></small>
+          <div class="edit-note">
+            <h3>The Peony Edit</h3>
+            <p>Preorders open <span>May 14</span></p>
+            <small>Pickup &amp; delivery <span>June 4–5</span></small>
+          </div>
         </article>
         <article id="dahlia-edit">
           <img src="assets/dahlia-edit.webp?v=9" alt="Copper and burgundy dahlias against a blue sky and distant grassland" loading="lazy" width="1024" height="1536">
-          <h3>The Dahlia Edit</h3>
-          <p>Preorders open <span>August 20</span></p>
-          <small>Pickup &amp; delivery <span>September 10–11</span></small>
+          <div class="edit-note">
+            <h3>The Dahlia Edit</h3>
+            <p>Preorders open <span>August 20</span></p>
+            <small>Pickup &amp; delivery <span>September 10–11</span></small>
+          </div>
         </article>
       </div>
       <p class="vbg-custom-caption">Actual stems vary with availability. <a href="#calendar">View the 2027 calendar ↓</a></p>
@@ -167,6 +176,7 @@
       <div class="vbg-custom-container vbg-custom-almanac">
         <div>
           <h2 id="calendar-heading">The 2027 <em>Calendar</em></h2>
+          <p id="calendar-guide" hidden></p>
           <div class="vbg-custom-filters" role="group" aria-label="Filter 2027 floral calendar" hidden>
             <button type="button" data-filter="preorder" aria-pressed="true">Preorders</button>
             <button type="button" data-filter="signature" aria-pressed="false">Signature</button>
@@ -180,8 +190,8 @@
           <a class="vbg-custom-pill" href="#floral-list">Join the Floral List</a>
         </div>
         <figure>
-          <img id="calendar-photo" src="assets/ranunculus-edit.webp?v=9" alt="" loading="lazy" width="1024" height="1536">
-          <figcaption id="calendar-caption">The Ranunculus Edit</figcaption>
+          <img id="calendar-photo" src="assets/love-letter.webp?v=9" alt="" loading="lazy" width="1086" height="1448">
+          <figcaption id="calendar-caption">The Love Letter</figcaption>
         </figure>
       </div>
     </section>
@@ -195,7 +205,7 @@
           <h2 id="studio-heading">From the <em>studio</em></h2>
           <blockquote>“With a background in floral design and a decade spent in the world of weddings and events, flowers have always held a special place in my heart. Luxton Floral Co. is a return to that creative passion and the beginning of something I’ve dreamed of building as my own.”</blockquote>
           <a class="vbg-custom-credit" href="https://www.instagram.com/luxtonfloralco/p/DgeMNWcxStg/" target="_blank" rel="noopener noreferrer">Brooke Luxton</a>
-          <a class="vbg-custom-studio-link" href="#floral-list">Join the Floral List ↓</a>
+          <a class="vbg-custom-studio-link" href="#floral-list">Join the Floral List</a>
         </div>
       </div>
     </section>
@@ -204,7 +214,8 @@
       <div class="vbg-custom-container vbg-custom-grid">
         <div>
           <h2 id="floral-list-heading">The Floral <em>List</em></h2>
-          <p>A note from our Stanton studio when a collection opens for preorder.</p>
+          <p>Hear from the studio when preorders open.</p>
+          <p class="list-preview">Signup preview. Entries are saved on this device only. Emails are not yet active.</p>
         </div>
         <div class="vbg-custom-form-box">
           <p id="floral-list-promo-note" class="vbg-custom-form-promo" hidden>
@@ -285,8 +296,8 @@
             </div>
 
             <div class="vbg-custom-form-actions">
-              <button id="floral-list-submit" class="vbg-custom-pill vbg-custom-pill--hero" type="submit" disabled>Join the Floral List</button>
-              <a href="https://www.instagram.com/luxtonfloralco/" target="_blank" rel="noopener noreferrer">Follow on Instagram ↗</a>
+              <button id="floral-list-submit" class="vbg-custom-pill vbg-custom-pill--hero" type="submit" disabled>Save my details</button>
+              <a href="https://www.instagram.com/luxtonfloralco/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
             </div>
 
             <p id="form-error" class="vbg-custom-error" role="alert" aria-live="polite"></p>
@@ -295,7 +306,7 @@
           <div id="floral-list-confirmation" class="vbg-custom-confirmation" role="status" aria-live="polite" tabindex="-1" hidden></div>
 
           <p class="vbg-custom-form-note">
-            All collections and edits are available in limited quantities and by preorder only. Flower varieties are subject to seasonal availability. Scheduled pickup and delivery dates are subject to change.
+            Arrangements are available in limited quantities by preorder. Flowers and pickup or delivery dates may change.
           </p>
         </div>
       </div>
@@ -312,7 +323,7 @@
       <div class="vbg-custom-footer-meta">
         <span>Stanton, Texas</span>
         <span>Opening <span class="vbg-mono">2027</span></span>
-        <a href="https://www.instagram.com/luxtonfloralco/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a href="https://www.instagram.com/luxtonfloralco/" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
     </div>
   </footer>
@@ -339,16 +350,16 @@
         return node;
       }
 
-      function setupMobileNavigation() {
+      function setupSectionNavigation() {
         const jumps = document.querySelector(".vbg-custom-jumps");
         const hero = document.querySelector(".vbg-custom-hero");
-        const links = Array.from(jumps.querySelectorAll("a"));
+        const links = Array.from(jumps.querySelectorAll("a:not(.jump-home)"));
         const sections = links.map(link => document.querySelector(link.hash));
-        const mobile = matchMedia("(max-width: 760px), (max-height: 500px) and (max-width: 950px)");
+        const compact = matchMedia("(max-width: 760px), (max-height: 500px) and (max-width: 950px)");
 
         let current = -1;
         function update() {
-          const hidden = !mobile.matches || hero.getBoundingClientRect().bottom > 54;
+          const hidden = hero.getBoundingClientRect().bottom > (compact.matches ? 54 : 66);
           if (hidden !== jumps.hidden) jumps.hidden = hidden;
           if (jumps.hidden) return;
           const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
@@ -382,8 +393,25 @@
             behavior: reduceMotion.matches ? "instant" : "smooth"
           });
         }
-        choices.forEach(button => {
-          button.addEventListener("click", () => selectSlide(document.getElementById(button.getAttribute("aria-controls"))));
+        choices.forEach((button, index) => {
+          const slide = document.getElementById(button.getAttribute("aria-controls"));
+          const preview = slide.querySelector("img").cloneNode();
+          preview.alt = "";
+          button.prepend(preview);
+          button.addEventListener("click", () => selectSlide(slide));
+          button.addEventListener("keydown", event => {
+            const targets = {
+              ArrowLeft: (index + choices.length - 1) % choices.length,
+              ArrowRight: (index + 1) % choices.length,
+              Home: 0,
+              End: choices.length - 1
+            };
+            if (!Object.hasOwn(targets, event.key)) return;
+            event.preventDefault();
+            const target = choices[targets[event.key]];
+            target.focus({ preventScroll: true });
+            target.click();
+          });
         });
         occasions.hidden = false;
         let active = -1;
@@ -395,12 +423,18 @@
             return bounds.left <= center && bounds.right >= center;
           });
           if (index < 0 || active === index) return;
-          slides.forEach((slide, i) => slide.toggleAttribute("data-current", i === index));
+          slides.forEach((slide, i) => {
+            slide.toggleAttribute("data-current", i === index);
+            slide.querySelectorAll("button").forEach(control => {
+              control.tabIndex = i === index ? 0 : -1;
+            });
+          });
           choices.forEach(button => {
             button.setAttribute("aria-pressed", button.getAttribute("aria-controls") === slides[index].id);
           });
           active = index;
           count.textContent = (index + 1) + " / " + slides.length;
+          count.setAttribute("aria-label", slides[index].querySelector("h3").textContent + ", " + count.textContent);
           previous.disabled = index === 0;
           next.disabled = index === slides.length - 1;
         }
@@ -543,8 +577,19 @@
         const rows = document.createDocumentFragment();
         const photo = document.getElementById("calendar-photo");
         const caption = document.getElementById("calendar-caption");
+        const guide = document.getElementById("calendar-guide");
+        const preorders = filterId === "preorder";
+        guide.hidden = false;
+        guide.textContent = preorders
+          ? "Choose a preorder date to see pickup and delivery details."
+          : "Choose a date to see when to preorder and when to pick up.";
+        ledger.classList.toggle("preorder-dates", preorders);
         function showStudy(release) {
-          photo.src = document.getElementById(release.id).querySelector("img").src;
+          const image = document.getElementById(release.id).querySelector("img");
+          if (photo.src === image.src && caption.textContent === release.title) return;
+          photo.src = image.src;
+          photo.width = image.getAttribute("width");
+          photo.height = image.getAttribute("height");
           caption.textContent = release.title;
         }
 
@@ -561,7 +606,12 @@
             const summary = el("summary");
             const date = el("span", "vbg-custom-date");
             date.append(el("span", "", month.name.slice(0, 3)), event.dateLabel.split(" ")[1]);
-            summary.append(date, el("span", "", release.title), el("em", "", event.milestone));
+            summary.append(date, el("span", "", release.title));
+            if (preorders) {
+              summary.setAttribute("aria-label", release.title + " · Preorders open " + event.dateLabel);
+            } else {
+              summary.append(el("em", "", event.milestone));
+            }
             const related = event.phase === "preorder"
               ? "Pickup & delivery " + release.pickupDelivery.label
               : "Preorders open " + release.preordersOpen.label;
@@ -574,8 +624,17 @@
             const preview = document.getElementById(release.id).querySelector("img").cloneNode();
             preview.alt = "";
             const panel = el("div", "vbg-custom-release");
-            panel.append(preview, note);
+            if (preorders) summary.append(preview);
+            else panel.append(preview);
+            panel.append(note);
             details.append(summary, panel);
+            function previewStudy() {
+              if (!ledger.querySelector("details[open]") && matchMedia("(min-width: 761px)").matches) {
+                showStudy(release);
+              }
+            }
+            summary.addEventListener("focus", previewStudy);
+            summary.addEventListener("pointerenter", previewStudy);
             details.addEventListener("toggle", () => {
               if (!details.open) return;
               showStudy(release);
@@ -594,6 +653,7 @@
         const buttons = filters.querySelectorAll("button");
         for (const button of buttons) {
           button.addEventListener("click", () => {
+            if (button.getAttribute("aria-pressed") === "true") return;
             for (const item of buttons) item.setAttribute("aria-pressed", item === button);
             renderCalendar(button.dataset.filter);
           });
@@ -709,7 +769,7 @@
             fragment.appendChild(el("p", "vbg-custom-confirmation-terms", copy.terms));
           } else {
             const copy = (data && data.DEFAULT_CONFIRMATION) || FALLBACK_CONFIRMATION;
-            fragment.appendChild(el("p", "vbg-custom-confirmation-heading", copy.heading));
+            fragment.appendChild(el("p", "vbg-custom-confirmation-heading", "Saved on this device."));
             const signoff = el("p", "vbg-custom-confirmation-signoff");
             signoff.appendChild(document.createTextNode(copy.signoffGreeting));
             signoff.appendChild(document.createElement("br"));
@@ -717,7 +777,7 @@
             fragment.appendChild(signoff);
           }
 
-          const resetBtn = el("button", "vbg-custom-text-button", "Add another entry");
+          const resetBtn = el("button", "vbg-custom-text-button", "Back to form");
           resetBtn.type = "button";
           resetBtn.addEventListener("click", resetToForm);
           fragment.appendChild(resetBtn);
@@ -804,7 +864,7 @@
       }
       setupStudyViewer();
       setupCollections();
-      setupMobileNavigation();
+      setupSectionNavigation();
       setupFloralListForm();
     })();
   </script>

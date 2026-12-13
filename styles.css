@@ -112,20 +112,20 @@
 .vbg-custom-hero picture {
   position: relative;
   grid-area: 1 / 2 / 4 / 3;
-  min-height: clamp(520px, 50vw, 93svh);
+  min-height: clamp(475px, 51vw, 94svh);
+  overflow: hidden;
 }
 .vbg-custom-hero img {
   position: absolute;
   inset: 0;
   height: 100%;
-  object-position: 93% center;
+  object-position: 91% center;
 }
 .vbg-custom-hero nav {
   display: flex;
-  justify-content: center;
-  gap: clamp(18px, 2.4vw, 54px);
-  padding-block: 2vw;
-  font-size: clamp(13px, 1vw, 18px);
+  justify-content: space-between;
+  padding: clamp(14px, 1.9vw, 42px) 4.4vw;
+  font-size: clamp(13px, 1.02vw, 19px);
 }
 .vbg-custom-hero nav a,
 .vbg-custom-hero-copy a {
@@ -139,20 +139,20 @@
 }
 .vbg-custom-hero h1 {
   align-self: center;
-  font-size: 11.6vw;
+  font-size: 12vw;
   letter-spacing: -.065em;
   font-weight: 500;
   line-height: .82;
-  padding: 3vw 0;
+  padding: 3.5vw 0;
 }
 .vbg-custom-hero h1 em {
   display: block;
-  font: italic 400 7.9vw/.82 var(--serif);
-  margin: .14em 0 0 .7em;
+  font: italic 400 8vw/.87 var(--serif);
+  margin: .11em 0 0 .72em;
   letter-spacing: -.055em;
 }
 .vbg-custom-hero-copy {
-  padding: 3vw 12px 4vw;
+  padding: 1.75vw 12px 4vw;
 }
 .vbg-custom-opening,
 .vbg-custom-worktable p {
@@ -160,34 +160,73 @@
   text-transform: uppercase;
   letter-spacing: .17em;
 }
+.vbg-custom-opening {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2em;
+  color: var(--muted);
+}
+.vbg-custom-opening::after {
+  content: "";
+  width: clamp(24px, 3vw, 54px);
+  height: 1px;
+  background: currentColor;
+  opacity: .65;
+}
+.vbg-custom-opening span {
+  order: 1;
+}
 .vbg-custom-hero .cover-line {
-  margin: 12px 0 16px;
-  font: 400 2.45vw/1.14 var(--serif);
-  letter-spacing: -.02em;
+  margin: 12px 0 clamp(20px, 2vw, 40px);
+  font: 400 2.7vw/1.1 var(--serif);
+  letter-spacing: -.03em;
 }
 .vbg-custom-hero-copy a {
-  font-size: clamp(13px, 1.02vw, 18px);
-  border-bottom: 1px solid;
-  gap: 1.5em;
+  justify-content: center;
+  gap: 1.7em;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0 2em;
+  min-height: clamp(48px, 3.7vw, 66px);
+  font-size: clamp(13px, 1vw, 17px);
+  letter-spacing: .025em;
+}
+.vbg-custom-hero-copy a:focus-visible {
+  outline-color: var(--ink);
 }
 .vbg-custom-hero-copy a::after {
   content: "";
-  width: 8px;
-  height: 8px;
+  width: .48em;
+  height: .48em;
   border: solid currentColor;
   border-width: 0 1px 1px 0;
   transform: translateY(-2px) rotate(45deg);
 }
+.vbg-custom-hero-copy a:hover {
+  background: var(--olive);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vbg-custom-hero-copy a {
+    transition: background-color .25s ease;
+  }
+  .vbg-custom-hero-copy a::after {
+    transition: transform .25s ease;
+  }
+  .vbg-custom-hero-copy a:hover::after {
+    transform: translateY(1px) rotate(45deg);
+  }
+}
 @media (max-width: 960px) {
   .vbg-custom-hero nav {
-    gap: 1.7vw;
+    padding-inline: 3vw;
     font-size: 12px;
   }
   .vbg-custom-hero picture {
-    min-height: 48vw;
+    min-height: 49vw;
   }
   .vbg-custom-hero .cover-line {
-    font-size: 2.8vw;
+    font-size: 2.9vw;
   }
 }
 @media (max-width: 760px) {
@@ -197,33 +236,47 @@
   }
   .vbg-custom-hero h1 {
     grid-row: 1;
-    font-size: clamp(40px, 12.6vw, 74px);
-    padding: 26px 0 10px;
+    font-size: clamp(43px, 14.5vw, 78px);
+    padding: clamp(16px, 3svh, 30px) 0 10px;
     letter-spacing: -.05em;
   }
   .vbg-custom-hero h1 em {
     display: inline;
-    font-size: clamp(35px, 11vw, 64px);
+    font-size: clamp(38px, 12.5vw, 68px);
     margin: 0;
   }
   .vbg-custom-hero nav {
-    gap: 5vw;
-    padding: 0 0 7px;
+    max-width: 510px;
+    margin: auto;
+    padding: 0 8vw 6px;
     font-size: clamp(12px, 3.4vw, 15px);
   }
   .vbg-custom-hero picture {
     grid-area: 3 / 1;
     min-height: 0;
-    height: clamp(80vw, min(98vw, 100svh - 320px), 530px);
+    height: clamp(min(76vw, 320px), min(99vw, 100svh - 336px), 525px);
   }
   .vbg-custom-hero-copy {
-    padding: 24px 8px 30px;
+    padding: clamp(19px, 3.4svh, 34px) 10px clamp(26px, 4svh, 40px);
   }
   .vbg-custom-hero .cover-line {
-    font-size: clamp(30px, 8.9vw, 46px);
-    max-width: 13em;
-    margin: 10px auto;
-    text-wrap: balance;
+    font-size: clamp(30px, 9.6vw, 46px);
+    margin: 12px 0 20px;
+    line-height: 1;
+  }
+  .vbg-custom-hero .cover-line em {
+    display: block;
+  }
+}
+@media (max-width: 760px) and (max-height: 690px) {
+  .vbg-custom-hero .cover-line {
+    font-size: 7.1vw;
+  }
+  .vbg-custom-hero .cover-line em {
+    display: inline;
+  }
+  .vbg-custom-hero-copy {
+    padding-block: 18px 22px;
   }
 }
 #signature {
@@ -525,13 +578,34 @@ html:has(.vbg-custom-viewer[open]) {
 }
 #edits-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  text-align: left;
 }
 #edits-grid h3 {
   font-size: clamp(22px, 2.15vw, 40px);
+  margin: clamp(16px, 1.45vw, 26px) 0 14px;
+  text-wrap: balance;
 }
 #edits-grid img {
   aspect-ratio: 4 / 5;
   object-position: center top;
+}
+#edits-grid :is(p, small) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 0;
+  padding-block: 7px;
+  color: var(--muted);
+  font-size: clamp(12px, .94vw, 15px);
+  line-height: 1.4;
+  border-top: 1px solid var(--rule);
+}
+#edits-grid span {
+  color: var(--ink);
+  font: 500 clamp(16px, 1.35vw, 23px)/1.2 var(--serif);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
 }
 .vbg-custom-caption a {
   display: inline-block;
@@ -555,7 +629,7 @@ html:has(.vbg-custom-viewer[open]) {
 }
 .vbg-custom-almanac figure {
   position: sticky;
-  top: 24px;
+  top: 78px;
   text-align: center;
 }
 .vbg-custom-almanac img {
@@ -566,6 +640,19 @@ html:has(.vbg-custom-viewer[open]) {
 .vbg-custom-almanac figcaption {
   margin-top: 14px;
   font: italic 400 23px var(--serif);
+}
+#calendar-guide {
+  margin-top: 14px;
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: clamp(14px, 1.05vw, 18px);
+  text-wrap: pretty;
+}
+.vbg-custom-almanac #calendar-photo {
+  aspect-ratio: 3 / 4;
+  max-width: 54svh;
+  margin-inline: auto;
+  object-fit: cover;
 }
 .vbg-custom-filters {
   display: flex;
@@ -618,6 +705,21 @@ html:has(.vbg-custom-viewer[open]) {
 #calendar-ledger summary::-webkit-details-marker {
   display: none;
 }
+#calendar-ledger.preorder-dates summary {
+  grid-template-columns: 19% minmax(0, 1fr) 18px;
+  padding-block: clamp(13px, 1.15vw, 22px);
+}
+#calendar-ledger summary img {
+  display: none;
+}
+#calendar-ledger summary:focus-visible {
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #calendar-ledger details {
+    transition: background-color .18s ease;
+  }
+}
 #calendar-ledger summary::after {
   content: "+";
   font:
@@ -633,8 +735,9 @@ html:has(.vbg-custom-viewer[open]) {
   background: color-mix(in srgb, var(--clay) 10%, transparent);
 }
 #calendar-ledger em {
-  font-size: clamp(16px, 1.4vw, 26px);
-  font-weight: 400;
+  font: 400 clamp(12px, .96vw, 16px)/1.45 Geist, sans-serif;
+  color: var(--muted);
+  letter-spacing: 0;
 }
 #calendar-ledger details p {
   padding: 0 16px 20px 20%;
@@ -692,11 +795,16 @@ html:has(.vbg-custom-viewer[open]) {
   margin: clamp(20px, 2vw, 36px) 0 16px;
   font: 400 clamp(23px, 2vw, 36px)/1.3 var(--serif);
   max-width: 36ch;
+  text-wrap: pretty;
 }
 .vbg-custom-credit {
   display: block;
   width: fit-content;
-  font: italic 400 23px/1.5 var(--serif);
+  font: italic 500 clamp(27px, 2.3vw, 38px)/1.4 var(--serif);
+  text-decoration: none;
+}
+.vbg-custom-credit:hover {
+  text-decoration: underline;
   text-decoration-thickness: 1px;
 }
 .vbg-custom-studio-link {
@@ -725,6 +833,12 @@ html:has(.vbg-custom-viewer[open]) {
   grid-template-columns: 1fr 1.15fr;
   gap: 9vw;
 }
+.vbg-custom-grid .list-preview {
+  margin-top: 20px;
+  max-width: 38ch;
+  font-size: 13px;
+  line-height: 1.6;
+}
 .vbg-custom-grid h2 {
   margin-bottom: 20px;
 }
@@ -751,7 +865,7 @@ html:has(.vbg-custom-viewer[open]) {
   min-height: 48px;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid var(--muted);
+  border-bottom: 1px solid #968775;
   color: var(--ink);
   border-radius: 0;
   padding: 10px 0;
@@ -881,42 +995,66 @@ html:has(.vbg-custom-viewer[open]) {
 .vbg-custom-pager {
   display: none;
 }
+html {
+  scroll-padding-top: calc(64px + env(safe-area-inset-top));
+}
+main > section[id] {
+  scroll-margin-top: 0;
+}
+.vbg-custom-jumps {
+  box-sizing: content-box;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3.2vw, 68px);
+  min-height: 63px;
+  padding: env(safe-area-inset-top) var(--gutter) 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.vbg-custom-jumps a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .24em;
+  min-width: 44px;
+  min-height: 48px;
+  font-size: clamp(13px, 1vw, 16px);
+  text-decoration: none;
+}
+.vbg-custom-jumps .jump-home {
+  margin-right: auto;
+  font: 500 clamp(24px, 2.15vw, 38px)/1 var(--serif);
+  letter-spacing: -.04em;
+}
+.vbg-custom-jumps [aria-current],
+.vbg-custom-jumps a:not(.jump-home):hover {
+  color: var(--clay);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.vbg-custom-jumps a:last-child {
+  font-weight: 600;
+  color: var(--olive);
+}
 @media (max-width: 760px), (max-height: 500px) and (max-width: 950px) {
   html {
     scroll-padding-top: calc(52px + env(safe-area-inset-top));
   }
-  main > section[id] {
-    scroll-margin-top: 0;
-  }
   .vbg-custom-jumps {
-    box-sizing: content-box;
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 10;
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
+    padding-inline: 4px;
     min-height: 51px;
-    padding: env(safe-area-inset-top) 4px 0;
-    background: var(--paper);
-    border-bottom: 1px solid var(--rule);
+    justify-content: space-evenly;
+    gap: 0;
+  }
+  .vbg-custom-jumps .jump-home,
+  .jump-list {
+    display: none;
   }
   .vbg-custom-jumps a {
-    display: grid;
-    place-items: center;
-    min-width: 44px;
-    min-height: 48px;
     font-size: clamp(12px, 3.45vw, 15px);
-    text-decoration: none;
-  }
-  .vbg-custom-jumps [aria-current] {
-    color: var(--clay);
-    text-decoration: underline;
-    text-underline-offset: 6px;
-  }
-  .vbg-custom-jumps a:last-child {
-    font-weight: 600;
-    color: var(--olive);
   }
 }
 @media (max-width: 760px) {
@@ -1036,27 +1174,30 @@ html:has(.vbg-custom-viewer[open]) {
     display: block;
   }
   #edits-grid {
-    column-gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
   }
-  #edits-grid small span {
-    display: block;
+  #edits-grid article {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    gap: clamp(16px, 5vw, 32px);
+    align-items: center;
+    scroll-margin-top: 60px;
   }
-  #edits-grid p {
-    font-size: clamp(12px, 3.2vw, 14px);
-    letter-spacing: 0;
-    text-wrap: balance;
+  #edits-grid article + article {
+    margin-top: 18px;
+    border-top: 1px solid var(--rule);
+    padding-top: 18px;
   }
   #edits-grid h3 {
-    font-size: clamp(22px, 6vw, 30px);
-    text-wrap: balance;
-    min-height: 2.1em;
-    display: grid;
-    place-items: center;
+    font-size: clamp(23px, 5.9vw, 34px);
+    margin: 0 0 14px;
   }
-  #edits-grid small {
-    margin-top: 6px;
-    font-size: 12px;
-    text-wrap: balance;
+  #edits-grid :is(p, small) {
+    font-size: 13px;
+  }
+  #edits-grid span {
+    font-size: clamp(17px, 3.35vw, 22px);
   }
   .vbg-custom-almanac figure {
     display: none;
@@ -1079,6 +1220,29 @@ html:has(.vbg-custom-viewer[open]) {
     padding: 15px 6px;
     font-size: clamp(21px, 5.9vw, 29px);
     grid-template-columns: 21% 1fr 18px;
+  }
+  #calendar-ledger.preorder-dates summary {
+    grid-template-columns: 13% clamp(34px, 10vw, 48px) minmax(0, 1fr) 18px;
+    gap: clamp(8px, 2.5vw, 16px);
+    padding: 12px 4px;
+    font-size: clamp(19px, 5.35vw, 28px);
+  }
+  #calendar-ledger.preorder-dates summary::after {
+    grid-area: 1 / 4;
+  }
+  .preorder-dates .vbg-custom-date {
+    grid-area: 1 / 1;
+    text-align: center;
+  }
+  #calendar-ledger.preorder-dates summary img {
+    display: block;
+    grid-area: 1 / 2;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  #calendar-ledger.preorder-dates .vbg-custom-release {
+    padding: 0 8px 12px calc(13% + 4px + clamp(8px, 2.5vw, 16px));
   }
   .vbg-custom-release {
     display: flex;
@@ -1110,6 +1274,10 @@ html:has(.vbg-custom-viewer[open]) {
   }
   .vbg-custom-worktable > div {
     grid-row: 1;
+    text-align: center;
+  }
+  .vbg-custom-worktable :is(blockquote, a) {
+    margin-inline: auto;
   }
   .vbg-custom-worktable img {
     aspect-ratio: 1.24;
@@ -1119,10 +1287,10 @@ html:has(.vbg-custom-viewer[open]) {
     letter-spacing: .14em;
   }
   .vbg-custom-form-box {
-    margin-top: 32px;
+    margin-top: 26px;
   }
   .vbg-custom-form-row {
-    gap: 12px;
+    gap: 16px;
   }
   .vbg-custom-footer-inner,
   .vbg-custom-footer-brand {
@@ -1136,12 +1304,30 @@ html:has(.vbg-custom-viewer[open]) {
     justify-content: center;
   }
   .vbg-custom-form-actions {
+    gap: 6px;
     justify-content: center;
   }
 }
-@media (max-width: 415px) {
-  #edits-grid p span {
+@media (max-width: 500px) {
+  #edits-grid :is(p, small) {
     display: block;
+    padding: 0;
+    border: none;
+    font-size: 12px;
+  }
+  #edits-grid small {
+    margin-top: 8px;
+  }
+  #edits-grid span {
+    display: block;
+    margin-top: 1px;
+    font-size: 18px;
+  }
+  #edits-grid h3 {
+    margin-bottom: 11px;
+  }
+  #edits-grid img {
+    aspect-ratio: 3 / 4;
   }
 }
 
@@ -1152,10 +1338,31 @@ html:has(.vbg-custom-viewer[open]) {
   margin-top: clamp(12px, 1.6vw, 30px);
 }
 .occasions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   min-height: 44px;
   font-size: clamp(12px, 1.12vw, 18px);
   color: var(--muted);
   border-bottom: 2px solid transparent;
+}
+.occasions button img {
+  display: none;
+}
+@media (min-width: 761px) and (min-height: 660px) {
+  .occasions button {
+    padding: 6px 4px 10px;
+  }
+  .occasions button img {
+    display: block;
+    width: clamp(32px, 4svh, 52px);
+    height: auto;
+    aspect-ratio: 1;
+    opacity: .7;
+  }
+  .occasions button:is([aria-pressed="true"], :hover, :focus-visible) img {
+    opacity: 1;
+  }
 }
 .occasions [aria-pressed="true"] {
   color: var(--clay);
@@ -1166,8 +1373,8 @@ html:has(.vbg-custom-viewer[open]) {
 }
 @media (min-width: 761px) {
   #signature {
-    max-width: clamp(740px, 122svh + 2 * var(--gutter), 1480px);
-    padding-top: clamp(40px, 7svh, 98px);
+    max-width: clamp(740px, 116svh + 2 * var(--gutter), 1480px);
+    padding-top: clamp(34px, 5svh, 78px);
   }
   #signature .vbg-custom-heading {
     margin-bottom: clamp(18px, 3svh, 42px);
@@ -1220,6 +1427,16 @@ html:has(.vbg-custom-viewer[open]) {
     border-top: 1px solid var(--rule);
     font-size: clamp(13px, min(1.06vw, 1.8svh), 18px);
     color: var(--muted);
+  }
+  .collection-note .save-date {
+    margin-top: clamp(12px, 2svh, 28px);
+    border: 1px solid var(--olive);
+    padding: 0 26px;
+    text-decoration: none;
+  }
+  .collection-note .save-date:hover {
+    color: var(--paper);
+    background: var(--olive);
   }
   .collection-note span {
     font: 500 1.48em/1.1 var(--serif);
