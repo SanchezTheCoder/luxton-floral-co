@@ -29,6 +29,33 @@
         ],
         "createdAt": "2026-12-13T22:03:07.501Z",
         "reason": "Codex: Geist Mono is limited to the opening year and code, not primary typography."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T23:24:25.195Z",
+        "reason": "Codex: Live computed styles at 320, 390, 768 and 1440px show 16px body, 32–72px section headings and 46.4–172.8px masthead. Static scan reads the base reset."
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "files": [
+          "styles.css"
+        ],
+        "createdAt": "2026-12-13T23:24:25.207Z",
+        "reason": "Codex: Geist is the functional text face specified in design.md. Cormorant Garamond leads the masthead and headings."
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "files": [
+          "styles.css"
+        ],
+        "createdAt": "2026-12-13T23:24:25.219Z",
+        "reason": "Codex: Local font declaration and utility serve the opening year and preview code only."
       }
     ]
   }
