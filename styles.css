@@ -13,11 +13,12 @@
 }
 .vbg-custom-page {
   color-scheme: light dark;
-  --paper: light-dark(#fcfaf6, #1b1713);
-  --linen: light-dark(#f2ece2, #25201b);
+  --paper: light-dark(#fffbf4, #1b1713);
+  --linen: light-dark(#f5ecdf, #25201b);
   --ink: light-dark(#271e16, #f6f0e6);
   --muted: light-dark(#66594c, #c6b9a9);
   --rule: light-dark(#cfc5b5, #645847);
+  --clay: light-dark(#904a30, #ebb798);
   --olive: light-dark(#515033, #dddbb4);
   --serif: "Cormorant Garamond", Georgia, serif;
   --gutter: clamp(20px, 4.5vw, 90px);
@@ -101,27 +102,19 @@
   position: relative;
   display: grid;
   align-items: center;
-  min-height: clamp(520px, min(63vw, calc(100svh - 76px)), 1200px);
-  background: #281b0e;
-  color: #fff9ed;
+  min-height: max(520px, 51vw, min(60vw, calc(100svh - 76px)));
+  background: #eed7bc;
+  color: #302014;
   padding: 130px var(--gutter) 110px;
 }
-.vbg-custom-hero picture,
-.vbg-custom-hero::before {
+.vbg-custom-hero picture {
   position: absolute;
   inset: 0;
   z-index: -2;
 }
 .vbg-custom-hero img {
   height: 100%;
-  object-position: 50% 42%;
-}
-.vbg-custom-hero::before {
-  content: "";
-  z-index: -1;
-  background:
-    linear-gradient(#100a03cf, #100a0366 10%, transparent 24%),
-    linear-gradient(90deg, #1d10055e 28%, transparent 58%);
+  object-position: right 38%;
 }
 .vbg-custom-hero header {
   position: absolute;
@@ -132,7 +125,6 @@
 }
 .vbg-custom-hero header a {
   text-decoration: none;
-  text-shadow: 0 1px 5px #1f1108b3;
 }
 .vbg-custom-wordmark {
   position: absolute;
@@ -201,11 +193,11 @@
   letter-spacing: 0.17em;
 }
 .vbg-custom-hero .vbg-custom-pill:hover {
-  background: #fff9ed;
-  color: #25190f;
+  background: #302014;
+  color: #fff9ed;
 }
 .vbg-custom-hero .vbg-custom-pill:focus-visible {
-  outline-color: #fff9ed;
+  outline-color: currentColor;
 }
 .vbg-custom-opening {
   text-align: center;
@@ -241,11 +233,88 @@
   gap: clamp(14px, 1.55vw, 32px);
   text-align: center;
 }
+.vbg-custom-gallery .vbg-custom-enlarge {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.vbg-custom-enlarge::after {
+  content: "+";
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: #fffbf4ed;
+  color: #302014;
+  font: 20px/32px var(--serif);
+  width: 32px;
+}
+@media (hover: hover) {
+  .vbg-custom-enlarge:not(:hover, :focus-visible)::after {
+    opacity: 0;
+  }
+}
+html:has(.vbg-custom-viewer[open]) {
+  overflow: hidden;
+}
+.vbg-custom-viewer {
+  width: min(94vw, 81svh, 960px);
+  max-width: none;
+  max-height: 96svh;
+  padding: 0 clamp(12px, 2vw, 28px);
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+.vbg-custom-viewer::backdrop {
+  background: #21150fc9;
+}
+.vbg-custom-viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  font-size: 14px;
+}
+.vbg-custom-viewer-bar h2 {
+  font-size: clamp(22px, 4svh, 36px);
+}
+.vbg-custom-viewer-bar button {
+  min-height: 44px;
+  white-space: nowrap;
+}
+#study-image img {
+  height: auto;
+  max-height: calc(94svh - 130px);
+  object-fit: contain;
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .vbg-custom-viewer[open] {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 14px;
+    width: min(96vw, 148svh);
+    padding: 12px;
+  }
+  #study-image {
+    grid-row: 1 / 3;
+  }
+  #study-image img {
+    max-height: calc(94svh - 24px);
+    width: auto;
+    max-width: 40vw;
+  }
+  .vbg-custom-viewer-bar {
+    flex-wrap: wrap;
+  }
+}
 .vbg-custom-gallery article {
   scroll-margin-top: 24px;
 }
 .vbg-custom-gallery img {
-  aspect-ratio: 0.775;
+  aspect-ratio: 3 / 4;
   height: auto;
   background: var(--linen);
 }
@@ -279,7 +348,8 @@
   font-size: clamp(22px, 2.15vw, 40px);
 }
 #edits-grid img {
-  aspect-ratio: 0.68;
+  aspect-ratio: 4 / 5;
+  object-position: center top;
 }
 .vbg-custom-page .vbg-custom-caption {
   margin-top: 36px;
@@ -303,7 +373,7 @@
 }
 .vbg-custom-almanac img {
   height: auto;
-  aspect-ratio: 0.65;
+  object-fit: contain;
   max-height: 84svh;
 }
 .vbg-custom-almanac figcaption {
@@ -323,7 +393,7 @@
 }
 .vbg-custom-filters [aria-pressed="true"] {
   border-color: currentColor;
-  color: var(--olive);
+  color: var(--clay);
   font-weight: 600;
 }
 .vbg-custom-sr {
@@ -373,7 +443,7 @@
 }
 #calendar-ledger details[open],
 #calendar-ledger details:not([open]) summary:hover {
-  background: color-mix(in srgb, var(--olive) 13%, transparent);
+  background: color-mix(in srgb, var(--clay) 10%, transparent);
 }
 #calendar-ledger em {
   font-size: clamp(16px, 1.4vw, 26px);
@@ -400,45 +470,52 @@
   letter-spacing: 0.18em;
 }
 #studio {
-  text-align: center;
-  padding-bottom: var(--space);
+  padding-top: var(--space);
 }
 .vbg-custom-worktable {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  min-height: 48vw;
-  background: #dfcdb8 url("assets/worktable.webp") center/cover;
-  color: #23190f;
-  padding: 68px 16px;
+  gap: 7vw;
+  margin-bottom: var(--space);
 }
-.vbg-custom-worktable h2 {
-  font-style: normal;
-  font-weight: 500;
-  font-size: clamp(44px, 6.8vw, 130px);
+.vbg-custom-worktable img {
+  height: auto;
 }
 .vbg-custom-worktable p {
-  color: inherit;
-  margin: 1.6em 0 2.6em;
+  color: var(--clay);
+  font-weight: 600;
 }
-.vbg-custom-worktable .vbg-custom-pill {
-  background: #302a1b;
-  color: #fffbf3;
-}
-.vbg-custom-worktable .vbg-custom-pill:hover {
-  background: #52492e;
-  color: white;
+.vbg-custom-worktable h2 {
+  margin-top: 14px;
 }
 .vbg-custom-page blockquote {
-  font: 400 clamp(25px, 2.4vw, 44px)/1.25 var(--serif);
-  max-width: 38ch;
-  margin: var(--space) auto 24px;
-  padding-inline: 20px;
-  text-wrap: balance;
+  margin: clamp(20px, 2vw, 36px) 0 16px;
+  font: 400 clamp(23px, 2vw, 36px)/1.3 var(--serif);
+  max-width: 36ch;
 }
 .vbg-custom-credit {
-  font-size: 14px;
+  display: block;
+  width: fit-content;
+  font: italic 400 23px/1.5 var(--serif);
+  text-decoration-thickness: 1px;
+}
+.vbg-custom-worktable .vbg-custom-pill {
+  margin-top: 32px;
+}
+.vbg-custom-horizon {
+  position: relative;
+}
+.vbg-custom-horizon img {
+  height: auto;
+  aspect-ratio: 3 / 1;
+}
+.vbg-custom-horizon figcaption {
+  position: absolute;
+  top: 12%;
+  left: var(--gutter);
+  color: #342417;
+  font: italic 400 clamp(24px, 3.1vw, 56px)/1.2 var(--serif);
 }
 .vbg-custom-grid {
   display: grid;
@@ -469,11 +546,12 @@
 .vbg-custom-input {
   width: 100%;
   min-height: 48px;
-  background: var(--paper);
-  border: 1px solid var(--muted);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--muted);
   color: var(--ink);
   border-radius: 0;
-  padding: 10px 12px;
+  padding: 10px 0;
   font: inherit;
 }
 .vbg-custom-input--invalid {
@@ -536,8 +614,23 @@
 .vbg-custom-promo-detail {
   font-size: 13px;
 }
-.vbg-custom-worktable .vbg-custom-pill:focus-visible {
-  outline-color: #23190f;
+.vbg-custom-footer {
+  background: var(--paper);
+}
+.vbg-custom-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.vbg-custom-date span {
+  color: var(--clay);
+}
+@media (min-width: 1100px) and (min-aspect-ratio: 19/10) {
+  .vbg-custom-hero {
+    min-height: max(38vw, calc(100svh - 76px));
+  }
+  .vbg-custom-hero img {
+    object-position: right 90%;
+  }
 }
 @media (max-width: 1000px) {
   .vbg-custom-almanac {
@@ -576,6 +669,16 @@
   }
   .vbg-custom-hero nav {
     gap: 2vw;
+  }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .vbg-custom-hero {
+    min-height: max(440px, min(58vw, calc(100svh - 70px)));
+    padding-block: 110px 75px;
+  }
+  .vbg-custom-wordmark span::before,
+  .vbg-custom-wordmark span::after {
+    width: 1.5em;
   }
 }
 @media (max-width: 760px) {
@@ -664,7 +767,7 @@
   .vbg-custom-release img {
     display: block;
     width: 24%;
-    aspect-ratio: 0.78;
+    aspect-ratio: auto;
   }
   #calendar-ledger details p {
     padding: 0;
@@ -675,18 +778,20 @@
     width: 100%;
   }
   .vbg-custom-worktable {
-    min-height: 92vw;
-    background-image:
-      radial-gradient(ellipse, #f2e5d3bf 10%, transparent 68%),
-      url("assets/worktable.webp");
+    grid-template-columns: 1fr;
+    gap: 34px;
+    max-width: 520px;
   }
+
   .vbg-custom-worktable h2 {
-    font-size: clamp(36px, 10.5vw, 60px);
+    font-size: clamp(40px, 10.5vw, 60px);
   }
-  .vbg-custom-worktable p {
-    letter-spacing: 0.14em;
-    font-size: 11px;
-    margin: 18px 0 28px;
+  .vbg-custom-horizon img {
+    aspect-ratio: 1.45;
+    object-position: 65% center;
+  }
+  .vbg-custom-horizon figcaption {
+    font-size: clamp(20px, 5.5vw, 28px);
   }
   .vbg-custom-form-box {
     margin-top: 32px;
@@ -710,22 +815,13 @@
 }
 @media (max-width: 700px) and (orientation: portrait) {
   .vbg-custom-hero {
-    min-height: clamp(580px, calc(100svh - 64px), 205vw);
+    min-height: clamp(178vw, calc(100svh - 64px), 186vw);
     text-align: center;
     align-items: end;
-    padding: 145px 12px clamp(28px, 5svh, 54px);
+    padding: 145px 12px 5vw;
   }
   .vbg-custom-hero img {
-    object-position: center 35%;
-  }
-  .vbg-custom-hero::before {
-    background: linear-gradient(
-      #130c0580,
-      transparent 25%,
-      transparent 52%,
-      #140a04a8 70%,
-      #130b0466
-    );
+    object-position: 64% bottom;
   }
   .vbg-custom-hero header {
     flex-direction: column;
@@ -753,8 +849,8 @@
     font-size: clamp(34px, 10.5vw, 60px);
   }
   .vbg-custom-hero .vbg-custom-pill {
-    margin-top: 24px;
-    min-height: 48px;
+    margin-top: 4vw;
+    min-height: 46px;
     font-size: 12px;
   }
   .vbg-custom-opening {
@@ -764,16 +860,22 @@
 }
 @media (max-width: 700px) and (orientation: landscape) {
   .vbg-custom-hero {
-    min-height: 420px;
+    min-height: max(320px, 56vw);
+    padding-block: 90px 42px;
+  }
+  .vbg-custom-wordmark span::before,
+  .vbg-custom-wordmark span::after {
+    display: none;
   }
   .vbg-custom-hero h1 {
-    font-size: 6vw;
+    font-size: 5.3vw;
   }
   .vbg-custom-hero nav {
     letter-spacing: 0.04em;
     font-size: 10px;
   }
   .vbg-custom-wordmark {
+    left: 46%;
     font-size: 4.4vw;
   }
   .vbg-custom-hero .vbg-custom-pill {

@@ -24,12 +24,12 @@ Grounded in the structural discipline, spacing scale, grid, and accessibility de
 
 ## Approved art direction
 
-Combine Limestone House, The Collection Index, The Almanac and At the Worktable. Use warm ivory paper, linen sections, espresso type and muted olive actions. Use Cormorant Garamond for the masthead, headlines, dates and founder’s note. Keep Geist for functional text. Preserve the system dark theme on reading surfaces and maintain fixed foreground contrast over photography.
+Combine the sunlit West Texas interior, The Collection Index, The Almanac and At the Worktable. Use warm ivory paper, sand-colored sections, espresso type, terracotta date accents and muted olive actions. Keep the Permian Basin setting visible through materials and light, with a flat prairie horizon and restrained ranch details. Use Cormorant Garamond for the masthead, headlines, dates and founder’s note. Keep Geist for functional text. Preserve the system dark theme on reading surfaces and maintain fixed foreground contrast over photography.
 
-- **Opening** — Set the wordmark and three direct navigation links over the limestone photograph. Use the dedicated portrait source on narrow portrait screens. The title and action sit over the dark wood on phones and the shadowed wall on wide screens.
-- **Collections** — Show three signature photographs and four seasonal studies with preorder and fulfillment dates. Stack signature studies on phones and pair seasonal edits in two columns. Imagery is illustrative.
+- **Opening** — Use espresso lettering over pale plaster. Preserve the terracotta vase, prairie grasses and distant windmill with dedicated portrait, landscape and panoramic hero photographs.
+- **Collections** — Show full arrangements for the three signature photographs and botanical details for the four seasonal studies. Keep preorder and fulfillment dates separate. Each photograph opens a keyboard-accessible full-size gallery. Stack signature studies on phones and pair seasonal edits in two columns. Imagery is illustrative.
 - **Calendar** — Start with seven preorders. Retain Signature, Edits and All dates. Expand each row for the other milestone and a link to the collection. Desktop uses a sticky companion image and phones show the image within the expanded row.
-- **Studio** — Place the studio heading and invitation over linen. Keep Brooke’s original quotation and source beneath it.
+- **Studio** — Pair Brooke’s original quotation and source with a sunlit oak worktable. Use the wide prairie view as a transition to the Floral List. Keep the windmill visible on phones.
 - **Floral List** — Preserve the existing local-only form and January offer behavior. No email integration is configured.
 
 ## Maintenance
