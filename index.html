@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Luxton Floral Co. | Seasonal Flowers in Stanton, Texas</title>
-  <meta name="description" content="Luxton Floral Co. opens in 2027 in Stanton, Texas. Explore seasonal flowers and wreaths, with preorder, pickup and delivery dates for each collection.">
+  <meta name="description" content="Explore seven limited flower and wreath releases from Brooke Luxton’s Stanton, Texas floral studio. Find 2027 preorder and pickup dates in the Permian Basin.">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://sanchezthecoder.github.io/luxton-floral-co/">
   <link rel="icon" type="image/png" sizes="180x180" href="assets/icon.png">
@@ -78,7 +78,7 @@
   <link rel="preload" href="assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cormorant-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="styles.css?v=21" rel="stylesheet">
+  <link href="styles.css?v=22" rel="stylesheet">
 </head>
 <body class="vbg-report vbg-custom-page">
   <a class="vbg-skip-link" href="#main">Skip to content</a>
@@ -114,6 +114,7 @@
       <div class="vbg-custom-hero-copy">
         <p class="vbg-custom-opening">Stanton, Texas <span>Opening 2027</span></p>
         <p class="cover-line">Seasonal flowers <em>for West Texas.</em></p>
+        <p id="next-release">Valentine’s Day preorders open January 18, 2027.</p>
         <a href="#signature">Explore collections</a>
       </div>
     </section>
@@ -226,7 +227,11 @@
             <div><dt>Preorders open</dt><dd id="study-preorder"></dd></div>
             <div><dt>Pickup &amp; delivery</dt><dd id="study-pickup"></dd></div>
           </dl>
-          <button type="button" class="save-date">Save preorder date</button>
+          <div class="study-actions">
+            <button type="button" class="save-date">Save preorder date</button>
+            <button type="button" id="share-design">Share design</button>
+          </div>
+          <input id="design-link" aria-label="Copy this design link" readonly hidden>
         </div>
         <div class="vbg-custom-viewer-bar">
           <button type="button" data-step="-1">← Previous</button>
@@ -250,7 +255,10 @@
           <ol id="calendar-ledger">
             <li class="calendar-fallback">See <a href="#signature">Signature Collections</a> and <a href="#edits">Seasonal Edits</a> for all dates.</li>
           </ol>
-          <a class="vbg-custom-pill" href="#questions">Preorder questions</a>
+          <div class="calendar-actions">
+            <button type="button" class="vbg-custom-pill" id="save-season" hidden>Save all 7 preorder dates</button>
+            <a href="#questions">Preorder questions</a>
+          </div>
         </div>
         <figure>
           <img id="calendar-photo" src="assets/love-letter.webp?v=9" alt="" loading="lazy" width="1086" height="1448">
@@ -279,8 +287,12 @@
             <p>Our first collection, <a href="#love-letter">The Love Letter</a>, opens for preorders on January 18, 2027. Pickup and delivery run February 12–14 for Valentine’s Day. For opening updates, follow us on <a href="https://www.instagram.com/luxtonfloralco/">Instagram</a>.</p>
           </details>
           <details>
-            <summary>Where can I pick up flowers or get delivery?</summary>
-            <p>Luxton Floral Co. is based in Stanton, Texas, in the Permian Basin. The pickup location and delivery area have yet to be announced. Each collection has its own <a href="#calendar">pickup and delivery dates</a>.</p>
+            <summary>Do you deliver to Midland or Odessa?</summary>
+            <p>Luxton Floral Co. is based in Stanton, Texas, in the Permian Basin. Delivery to Midland and Odessa hasn’t been confirmed. We haven’t announced pickup locations, delivery zones or fees yet. For questions about your ZIP code, <a href="https://www.instagram.com/luxtonfloralco/">contact the studio on Instagram</a>.</p>
+          </details>
+          <details>
+            <summary>How much will an arrangement cost?</summary>
+            <p>Prices haven’t been announced. For now, you can <a href="#calendar">save a preorder date</a> without making a purchase.</p>
           </details>
           <details>
             <summary>Will my flowers look like the photographs?</summary>
@@ -288,7 +300,7 @@
           </details>
           <details>
             <summary>Does saving a date reserve flowers?</summary>
-            <p>Saving a date adds a reminder to your calendar. You’ll still need to place an order when preorders open. Each release is limited.</p>
+            <p>Saving a date downloads a calendar file. Open it in your calendar app to add the preorder date. You’ll still need to place an order when preorders open. Each release is limited.</p>
           </details>
         </div>
       </div>
@@ -298,7 +310,7 @@
       <div class="vbg-custom-container studio-updates">
         <div>
           <h2 id="floral-list-heading">Studio <em>updates</em></h2>
-          <p>Follow Brooke as she prepares the first collection for Valentine’s Day 2027.</p>
+          <p>Follow Brooke for seasonal flower selections, ordering details and news from Stanton.</p>
         </div>
         <a class="vbg-custom-pill" href="https://www.instagram.com/luxtonfloralco/">Follow on Instagram</a>
       </div>
@@ -556,37 +568,55 @@
         sync();
       }
 
+      const releaseLink = release => document.querySelector('link[rel="canonical"]').href + "#" + release.id;
+
+      function updateNextRelease() {
+        const today = new Intl.DateTimeFormat("sv-SE", {
+          timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit"
+        }).format(new Date());
+        for (const release of data.RELEASES) {
+          const { month, daySort, label } = release.preordersOpen;
+          const opening = new Date(Date.UTC(2027, month - 1, Math.floor(daySort))).toISOString().slice(0, 10);
+          if (opening < today) continue;
+          const occasion = release.id === "love-letter" ? "Valentine’s Day" : release.title;
+          document.getElementById("next-release").textContent =
+            occasion + " preorders open " + (opening === today ? "today." : label + ", 2027.");
+          return;
+        }
+        document.getElementById("next-release").textContent = "Explore the full 2027 season.";
+      }
+
+      function downloadDates(releases) {
+        const compact = value => value.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+        const stamp = compact(new Date());
+        const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Luxton Floral Co.//2027 Collections//EN"];
+        for (const release of releases) {
+          const { month, daySort } = release.preordersOpen;
+          const date = new Date(Date.UTC(2027, month - 1, Math.floor(daySort)));
+          lines.push(
+            "BEGIN:VEVENT",
+            "UID:" + release.id + "-preorder-2027@luxton-floral-co.github.io",
+            "DTSTAMP:" + stamp,
+            "DTSTART;VALUE=DATE:" + compact(date).slice(0, 8),
+            "SUMMARY:Luxton Floral Co. - " + release.title + " preorders open",
+            "DESCRIPTION:Pickup and delivery " + release.pickupDelivery.label + " (2027).",
+            "URL:" + releaseLink(release),
+            "TRANSP:TRANSPARENT",
+            "END:VEVENT"
+          );
+        }
+        lines.push("END:VCALENDAR", "");
+        const link = document.createElement("a");
+        link.download = "luxton-" + (releases.length === 1 ? releases[0].id : "preorders") + "-2027.ics";
+        link.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(lines.join("\r\n"));
+        link.click();
+      }
+
       function saveDateButton(release, button = el("button", "save-date", "Save preorder date")) {
         button.type = "button";
         button.title = "Download an all-day calendar event (.ics)";
         button.setAttribute("aria-label", "Save preorder date for " + release.title + " to calendar");
-        button.onclick = () => {
-          const { month, daySort } = release.preordersOpen;
-          // daySort also orders multiple milestones on the same day.
-          const day = Math.floor(daySort);
-          const date = new Date(Date.UTC(2027, month - 1, day));
-          const compact = value => value.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
-          const lines = [
-            "BEGIN:VCALENDAR",
-            "VERSION:2.0",
-            "PRODID:-//Luxton Floral Co.//2027 Collections//EN",
-            "BEGIN:VEVENT",
-            "UID:" + release.id + "-preorder-2027@luxton-floral-co.github.io",
-            "DTSTAMP:" + compact(new Date()),
-            "DTSTART;VALUE=DATE:" + compact(date).slice(0, 8),
-            "SUMMARY:Luxton Floral Co. - " + release.title + " preorders open",
-            "DESCRIPTION:Pickup and delivery " + release.pickupDelivery.label + " (2027).",
-            "URL:" + document.querySelector('link[rel="canonical"]').href + "#" + release.id,
-            "TRANSP:TRANSPARENT",
-            "END:VEVENT",
-            "END:VCALENDAR",
-            ""
-          ];
-          const link = document.createElement("a");
-          link.download = "luxton-" + release.id + "-2027.ics";
-          link.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(lines.join("\r\n"));
-          link.click();
-        };
+        button.onclick = () => downloadDates([release]);
         return button;
       }
 
@@ -595,11 +625,36 @@
         if (!dialog.showModal || !data) return;
         const images = Array.from(document.querySelectorAll(".vbg-custom-gallery img"));
         let current = 0;
+        const share = document.getElementById("share-design");
+        const fallback = document.getElementById("design-link");
+        share.addEventListener("click", async () => {
+          const url = fallback.value;
+          const title = document.getElementById("study-heading").textContent + " · Luxton Floral Co.";
+          if (navigator.share) {
+            try {
+              await navigator.share({ title, url });
+              return;
+            } catch (error) {
+              if (error.name === "AbortError") return;
+            }
+          }
+          try {
+            await navigator.clipboard.writeText(url);
+            if (fallback.value === url) share.textContent = "Link copied";
+          } catch {
+            if (fallback.value !== url) return;
+            fallback.hidden = false;
+            fallback.select();
+          }
+        });
 
         function show(index) {
           current = (index + images.length) % images.length;
           const image = images[current];
           const release = data.RELEASES.find(item => item.id === image.closest("article").id);
+          share.textContent = navigator.share ? "Share design" : "Copy link";
+          fallback.hidden = true;
+          fallback.value = releaseLink(release);
           document.getElementById("study-season").textContent = (release.subtitle || "Seasonal Edit") + " · 2027";
           document.getElementById("study-preorder").textContent = release.preordersOpen.label;
           document.getElementById("study-pickup").textContent = release.pickupDelivery.label;
@@ -678,8 +733,8 @@
           title.textContent = release.title;
           if (release.kind === "signature") {
             title.after(el("div", "collection-line", release.tagline));
-            title.parentElement.append(saveDateButton(release));
           }
+          title.parentElement.append(saveDateButton(release));
           card.querySelector("p span").textContent = release.preordersOpen.label;
           card.querySelector("small span").textContent = release.pickupDelivery.label;
         }
@@ -965,6 +1020,11 @@
       }
 
       if (data) {
+        updateNextRelease();
+        window.addEventListener("focus", updateNextRelease);
+        const season = document.getElementById("save-season");
+        season.hidden = false;
+        season.addEventListener("click", () => downloadDates(data.RELEASES));
         renderCollections();
         renderCalendar("preorder");
         setupCalendarFilters();

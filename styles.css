@@ -1143,13 +1143,15 @@ main > section[id] {
     justify-content: space-evenly;
     gap: 0;
   }
-  .vbg-custom-jumps .jump-home,
-  .jump-list {
+  .vbg-custom-jumps .jump-home {
     display: none;
   }
   .vbg-custom-jumps a {
     font-size: clamp(12px, 3.45vw, 15px);
     min-width: 44px;
+  }
+  .vbg-custom-jumps a:focus-visible {
+    outline-offset: 0;
   }
 }
 @media (max-width: 760px) {
@@ -1567,6 +1569,75 @@ main > section[id] {
   }
 }
 
+/* Keep the flower and its dates together when the phone turns sideways. */
+@media (min-width: 521px) and (max-width: 950px) and (max-height: 500px) {
+  #signature {
+    max-width: 760px;
+    padding-top: 8px;
+  }
+  #signature .vbg-custom-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-bottom: 8px;
+  }
+  #signature-heading {
+    font-size: clamp(23px, 4.35vw, 34px);
+  }
+  .occasions {
+    margin-top: 0;
+    gap: 12px;
+  }
+  #signature-grid {
+    margin: 0;
+    padding: 0;
+    gap: 0;
+  }
+  #signature-grid article {
+    display: grid;
+    grid-template-columns: clamp(144px, 75svh - 96px, 40%) 1fr;
+    align-items: center;
+    flex: 0 0 100%;
+    background: var(--linen);
+  }
+  #signature-grid .collection-note {
+    padding: 8px;
+  }
+  #signature-grid .collection-line {
+    display: none;
+  }
+  #signature-grid h3 {
+    margin: 0 0 6px;
+    font-size: clamp(25px, 4.5vw, 38px);
+  }
+  #signature-grid :is(p, small) {
+    display: block;
+    padding: 0;
+    border: 0;
+    font-size: 13px;
+  }
+  #signature-grid .collection-note span {
+    font: inherit;
+  }
+  #signature-grid .save-date {
+    margin-top: 8px;
+  }
+}
+
+/* No occasion buttons means there is no way to switch slides with a keyboard. */
+#signature:has(.occasions[hidden]) #signature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  gap: 24px;
+}
+#signature:has(.occasions[hidden]) article {
+  width: 100%;
+}
+
 @media (forced-colors: active) {
   .vbg-custom-page .vbg-custom-pill,
   .vbg-custom-hero-copy a,
@@ -1651,5 +1722,56 @@ main > section[id] {
   }
   .studio-updates a {
     padding-inline: 12px;
+  }
+}
+
+.vbg-custom-hero-copy #next-release {
+  margin: -6px auto clamp(18px, 1.8vw, 30px);
+  max-width: 38ch;
+  color: var(--muted);
+  font-size: clamp(13px, 1.08vw, 18px);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.calendar-actions, .study-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px clamp(18px, 2vw, 32px);
+}
+.calendar-actions a, #share-design {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  text-underline-offset: 5px;
+  text-decoration: underline;
+}
+#design-link {
+  width: 100%;
+  font: inherit;
+  padding: 10px;
+}
+#edits-grid .save-date {
+  margin-top: 6px;
+}
+@media (max-width: 760px) {
+  .calendar-actions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .calendar-actions a {
+    justify-content: center;
+  }
+  .calendar-actions .vbg-custom-pill {
+    padding-inline: 10px;
+  }
+  #edits-grid .save-date {
+    margin-top: 0;
+    font-size: 13px;
+  }
+  .vbg-custom-hero picture {
+    height: clamp(min(70vw, 300px), min(99vw, 100svh - 385px), 525px);
   }
 }
