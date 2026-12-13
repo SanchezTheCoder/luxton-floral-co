@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T22:03:07.476Z",
+        "reason": "Codex: Measured hero, edits divider, viewer and toolbar, calendar and signup at 320–1440px. Nested text has at least 8px at flagged edges. Photos intentionally meet the frame."
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T22:03:07.489Z",
+        "reason": "Codex: design.md specifies Geist for functional copy. Cormorant Garamond leads the page."
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T22:03:07.501Z",
+        "reason": "Codex: Geist Mono is limited to the opening year and code, not primary typography."
+      }
+    ]
+  }
+}

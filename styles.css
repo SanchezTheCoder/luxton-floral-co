@@ -688,6 +688,9 @@ html:has(.vbg-custom-viewer[open]) {
   padding: 0;
   border-bottom: 1px solid var(--rule);
 }
+#calendar-ledger .calendar-fallback {
+  padding: 16px 12px;
+}
 #calendar-ledger details {
   border: 0;
   padding: 0;
@@ -1217,14 +1220,14 @@ main > section[id] {
     font-size: clamp(13px, 3.7vw, 15px);
   }
   #calendar-ledger summary {
-    padding: 15px 6px;
+    padding: 15px 8px;
     font-size: clamp(21px, 5.9vw, 29px);
     grid-template-columns: 21% 1fr 18px;
   }
   #calendar-ledger.preorder-dates summary {
     grid-template-columns: 13% clamp(34px, 10vw, 48px) minmax(0, 1fr) 18px;
     gap: clamp(8px, 2.5vw, 16px);
-    padding: 12px 4px;
+    padding: 12px 8px;
     font-size: clamp(19px, 5.35vw, 28px);
   }
   #calendar-ledger.preorder-dates summary::after {
