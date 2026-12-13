@@ -14,12 +14,12 @@
 .vbg-custom-page {
   color-scheme: light dark;
   --paper: light-dark(#fffbf4, #1b1713);
-  --linen: light-dark(#f5ecdf, #25201b);
+  --linen: light-dark(#f4e9d9, #25201b);
   --ink: light-dark(#271e16, #f6f0e6);
   --muted: light-dark(#66594c, #c6b9a9);
   --rule: light-dark(#cfc5b5, #645847);
-  --clay: light-dark(#904a30, #ebb798);
-  --olive: light-dark(#515033, #dddbb4);
+  --clay: light-dark(#89412b, #ebb798);
+  --olive: light-dark(#43482d, #dddbb4);
   --serif: "Cormorant Garamond", Georgia, serif;
   --gutter: clamp(20px, 4.5vw, 90px);
   --space: clamp(60px, 7vw, 124px);
@@ -199,14 +199,30 @@
 .vbg-custom-hero .vbg-custom-pill:focus-visible {
   outline-color: currentColor;
 }
-.vbg-custom-opening {
-  text-align: center;
-  background: var(--linen);
-  font: italic 400 clamp(21px, 2vw, 36px)/1.3 var(--serif);
-  padding: 20px 10px;
+.vbg-custom-hero h1 em {
+  color: #6c301c;
 }
-.vbg-custom-opening span {
-  margin: 0 0.25em;
+.vbg-custom-opening {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(12px, 2.25vw, 42px);
+  background: #454634;
+  color: #fff2db;
+  font: 500 clamp(11px, .88vw, 16px)/1.4 Geist, sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  padding: 21px 6px;
+}
+.vbg-custom-opening span:first-child {
+  text-align: right;
+}
+.vbg-custom-opening::before {
+  content: "";
+  grid-area: 1 / 2;
+  width: clamp(34px, 6vw, 96px);
+  border-top: 1px solid currentColor;
+  opacity: .65;
 }
 #signature,
 #edits {
@@ -326,6 +342,7 @@ html:has(.vbg-custom-viewer[open]) {
   margin: clamp(16px, 1.7vw, 30px) 0 14px;
 }
 .vbg-custom-gallery p {
+  color: var(--clay);
   font-size: clamp(11px, 0.93vw, 15px);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -486,8 +503,24 @@ html:has(.vbg-custom-viewer[open]) {
   gap: 7vw;
   margin-bottom: var(--space);
 }
-.vbg-custom-worktable img {
+.vbg-custom-botanical img {
   height: auto;
+  aspect-ratio: 6 / 5;
+  object-position: 54% center;
+}
+.vbg-custom-botanical figcaption {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+.vbg-custom-botanical figcaption span {
+  display: block;
+  font: italic 500 25px/1.3 var(--serif);
+  color: var(--ink);
+}
+.vbg-custom-botanical a {
+  text-underline-offset: 3px;
 }
 .vbg-custom-worktable p {
   color: var(--clay);
@@ -509,20 +542,6 @@ html:has(.vbg-custom-viewer[open]) {
 }
 .vbg-custom-worktable .vbg-custom-pill {
   margin-top: 32px;
-}
-.vbg-custom-horizon {
-  position: relative;
-}
-.vbg-custom-horizon img {
-  height: auto;
-  aspect-ratio: 3 / 1;
-}
-.vbg-custom-horizon figcaption {
-  position: absolute;
-  top: 12%;
-  left: var(--gutter);
-  color: #342417;
-  font: italic 400 clamp(24px, 3.1vw, 56px)/1.2 var(--serif);
 }
 .vbg-custom-grid {
   display: grid;
@@ -614,8 +633,22 @@ html:has(.vbg-custom-viewer[open]) {
   padding-block: 28px;
   font-size: 14px;
 }
-.vbg-custom-seal {
-  width: 58px;
+.vbg-custom-footer-brand {
+  display: grid;
+  gap: 7px;
+}
+.vbg-custom-footer-brand a {
+  font: 500 clamp(34px, 3.25vw, 62px)/1 var(--serif);
+  letter-spacing: -.035em;
+  text-decoration: none;
+}
+.vbg-custom-footer-brand span {
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.vbg-custom-footer-inner {
+  padding-block: clamp(36px, 4vw, 80px);
 }
 .vbg-custom-promo-banner {
   background: #373522;
@@ -628,7 +661,8 @@ html:has(.vbg-custom-viewer[open]) {
   font-size: 13px;
 }
 .vbg-custom-footer {
-  background: var(--paper);
+  background: #332c24;
+  color: #fff2db;
 }
 .vbg-custom-input::placeholder {
   color: var(--muted);
@@ -937,12 +971,14 @@ html:has(.vbg-custom-viewer[open]) {
   .vbg-custom-worktable h2 {
     font-size: clamp(40px, 10.5vw, 60px);
   }
-  .vbg-custom-horizon img {
-    aspect-ratio: 1.45;
-    object-position: 65% center;
+  .vbg-custom-botanical img {
+    aspect-ratio: 4 / 3;
   }
-  .vbg-custom-horizon figcaption {
-    font-size: clamp(20px, 5.5vw, 28px);
+  .vbg-custom-worktable > div {
+    grid-row: 1;
+  }
+  .vbg-custom-worktable p {
+    letter-spacing: .14em;
   }
   .vbg-custom-form-box {
     margin-top: 32px;
@@ -952,6 +988,7 @@ html:has(.vbg-custom-viewer[open]) {
   }
   .vbg-custom-footer-inner,
   .vbg-custom-footer-brand {
+    display: flex;
     flex-direction: column;
     text-align: center;
   }
@@ -1010,9 +1047,11 @@ html:has(.vbg-custom-viewer[open]) {
     letter-spacing: 0.14em;
   }
   .vbg-custom-opening {
-    padding: 18px 6px;
-    font-size: clamp(18px, 5.2vw, 24px);
+    font-size: clamp(10px, 2.7vw, 13px);
+    letter-spacing: .12em;
+    gap: 9px;
   }
+
 }
 @media (max-width: 700px) and (orientation: landscape) {
   .vbg-custom-hero {
