@@ -527,8 +527,7 @@ html:has(.vbg-custom-viewer[open]) {
   gap: 7vw;
   margin-bottom: var(--space);
 }
-.vbg-custom-worktable img,
-.vbg-custom-plains {
+.vbg-custom-worktable img {
   height: auto;
 }
 .vbg-custom-worktable p {
@@ -556,10 +555,6 @@ html:has(.vbg-custom-viewer[open]) {
   min-height: 44px;
   margin-top: 24px;
   font-size: 14px;
-}
-.vbg-custom-plains {
-  aspect-ratio: 4.2;
-  object-position: center 78%;
 }
 #floral-list, .vbg-custom-footer {
   color-scheme: dark;
@@ -983,10 +978,6 @@ html:has(.vbg-custom-viewer[open]) {
 
   .vbg-custom-worktable h2 {
     font-size: clamp(40px, 10.5vw, 60px);
-  }
-  .vbg-custom-plains {
-    aspect-ratio: 1.85;
-    object-position: 78% center;
   }
   .vbg-custom-worktable > div {
     grid-row: 1;
