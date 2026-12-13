@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Geist:wght@400..600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
   <link href="assets/vercel-brand.css?v=5" rel="stylesheet">
-  <link href="styles.css?v=9" rel="stylesheet">
+  <link href="styles.css?v=10" rel="stylesheet">
 </head>
 <body class="vbg-report vbg-custom-page">
   <a class="vbg-skip-link" href="#main">Skip to content</a>
@@ -56,12 +56,20 @@
     </section>
     <p class="vbg-custom-opening">Opening in Stanton, Texas <span>—</span> 2027</p>
 
+    <nav class="vbg-custom-jumps" aria-label="Jump to section" hidden>
+      <a href="#signature">Collections</a>
+      <a href="#edits">Edits</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#studio">Studio</a>
+      <a href="#floral-list">Join</a>
+    </nav>
+
     <section id="signature" class="vbg-custom-container" aria-labelledby="signature-heading">
       <div class="vbg-custom-heading">
         <h2 id="signature-heading">Signature Collections</h2>
         <a href="#calendar">2027 Calendar ↓</a>
       </div>
-      <div id="signature-grid" class="vbg-custom-gallery">
+      <div id="signature-grid" class="vbg-custom-gallery" role="group" aria-labelledby="signature-heading">
         <article id="love-letter">
           <img src="assets/love-letter.webp?v=9" alt="Crimson garden roses, dark cosmos and prairie grasses in a low stone bowl" loading="lazy" width="1086" height="1448">
           <h3>The Love Letter</h3>
@@ -80,6 +88,11 @@
           <p>Preorders open <span>November 8</span></p>
           <small>Pickup &amp; delivery <span>December 3–4</span></small>
         </article>
+      </div>
+      <div class="vbg-custom-pager" hidden>
+        <button type="button" aria-label="Previous collection" aria-controls="signature-grid">←</button>
+        <span aria-live="polite" aria-atomic="true"></span>
+        <button type="button" aria-label="Next collection" aria-controls="signature-grid">→</button>
       </div>
     </section>
 
@@ -316,6 +329,67 @@
         return node;
       }
 
+      function setupMobileNavigation() {
+        const jumps = document.querySelector(".vbg-custom-jumps");
+        const header = document.querySelector(".vbg-custom-hero header");
+        const links = Array.from(jumps.querySelectorAll("a"));
+        const sections = links.map(link => document.querySelector(link.hash));
+        const mobile = matchMedia("(max-width: 760px), (max-height: 500px) and (max-width: 950px)");
+
+        let current = -1;
+        function update() {
+          const hidden = !mobile.matches || header.getBoundingClientRect().bottom > 0;
+          if (hidden !== jumps.hidden) jumps.hidden = hidden;
+          if (jumps.hidden) return;
+          const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+          const index = atEnd ? sections.length - 1 :
+            sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight * .3);
+          if (index === current) return;
+          current = index;
+          links.forEach((link, i) => {
+            if (i === index) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          });
+        }
+        update();
+        window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+      }
+
+      function setupCollections() {
+        const track = document.getElementById("signature-grid");
+        const pager = document.querySelector(".vbg-custom-pager");
+        const [previous, next] = pager.querySelectorAll("button");
+        const count = pager.querySelector("span");
+        const slides = Array.from(track.children);
+        let active = -1;
+
+        function sync() {
+          const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+          const index = slides.findIndex(slide => {
+            const bounds = slide.getBoundingClientRect();
+            return bounds.left <= center && bounds.right >= center;
+          });
+          if (index < 0 || active === index) return;
+          slides.forEach((slide, i) => slide.toggleAttribute("data-current", i === index));
+          active = index;
+          count.textContent = (index + 1) + " / " + slides.length;
+          previous.disabled = index === 0;
+          next.disabled = index === slides.length - 1;
+        }
+        function move(step) {
+          const slide = slides[active + step];
+          if (!slide) return;
+          track.scrollTo({ left: slide.offsetLeft - slides[0].offsetLeft });
+        }
+        previous.addEventListener("click", () => move(-1));
+        next.addEventListener("click", () => move(1));
+        track.addEventListener("scroll", sync, { passive: true });
+        window.addEventListener("resize", sync);
+        pager.hidden = false;
+        sync();
+      }
+
       function setupStudyViewer() {
         const dialog = document.querySelector(".vbg-custom-viewer");
         if (!dialog.showModal) return;
@@ -344,6 +418,21 @@
             show(index);
             dialog.showModal();
           });
+        });
+        const stage = document.getElementById("study-image");
+        let start = null;
+        stage.addEventListener("pointerdown", event => {
+          start = event.isPrimary && event.pointerType === "touch" ? event : null;
+        });
+        stage.addEventListener("pointercancel", () => { start = null; });
+        stage.addEventListener("pointerup", event => {
+          if (!start || start.pointerId !== event.pointerId) return;
+          const dx = event.clientX - start.clientX;
+          const dy = event.clientY - start.clientY;
+          start = null;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            show(current + (dx < 0 ? 1 : -1));
+          }
         });
         dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
         dialog.querySelectorAll("[data-step]").forEach(button => {
@@ -395,7 +484,7 @@
             const note = el("p", "", related);
             const link = el("a", "", release.subtitle || "View seasonal edit");
             link.href = "#" + release.id;
-            note.append(" · ", link);
+            note.append(link);
             const preview = document.getElementById(release.id).querySelector("img").cloneNode();
             preview.alt = "";
             const panel = el("div", "vbg-custom-release");
@@ -505,6 +594,8 @@
           if (!input) return;
           input.setAttribute("aria-invalid", isValid ? "false" : "true");
           input.classList.toggle("vbg-custom-input--invalid", !isValid);
+          const hint = document.getElementById(input.id + "-error");
+          if (hint) hint.hidden = isValid;
         }
 
         function resetToForm() {
@@ -549,6 +640,11 @@
 
         fields.forEach((field) => {
           if (!field.input) return;
+          const hint = el("span", "vbg-custom-field-error", field.input.type === "email" ? "Enter a valid email address." : "Required");
+          hint.id = field.input.id + "-error";
+          hint.hidden = true;
+          field.input.after(hint);
+          field.input.setAttribute("aria-describedby", hint.id);
           field.input.addEventListener("input", () => {
             if (field.input.getAttribute("aria-invalid") === "true" && field.validate(field.input.value.trim())) {
               setFieldState(field.input, true);
@@ -569,6 +665,7 @@
             if (!isValid) invalidFields.push(field);
           });
 
+          errorBox.classList.toggle("vbg-custom-sr", invalidFields.length > 0);
           if (invalidFields.length > 0) {
             errorBox.textContent =
               invalidFields.length === 1 ? invalidFields[0].errorMessage : "Please complete all required fields.";
@@ -620,6 +717,8 @@
         });
       }
       setupStudyViewer();
+      setupCollections();
+      setupMobileNavigation();
       setupFloralListForm();
     })();
   </script>
