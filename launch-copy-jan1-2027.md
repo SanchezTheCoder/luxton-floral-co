@@ -1,6 +1,6 @@
 # January 1, 2027 launch copy handoff
 
-Ready-to-copy launch text for the January 1, 2027 Founding Offer, preview instructions for the live site, and one open date confirmation for The Winter Heirloom.
+Draft launch text for the January 1, 2027 Founding Offer, preview instructions for the live site, and one open date confirmation for The Winter Heirloom.
 
 ## January 1, 2027 Instagram post
 
@@ -43,7 +43,7 @@ This offer is personalized, non-transferable and valid for one-time use toward a
 
 ## Preview the January 1 offer mode
 
-The landing page activates the Founding Offer banner and sequential `BLOOM-001` confirmation automatically when the visitor's local date is January 1, 2027.
+The public page directs visitors to Instagram. The offer stays in preview, including on January 1, 2027. Do not publish the signup announcement until the shared signup and code service is live and tested.
 
 To preview the January 1 experience on any date, append `?promo=jan1` to the site URL.
 
@@ -60,4 +60,4 @@ The client notes list two different date sets for **The Winter Heirloom** (The W
 - **2027 Floral Calendar section:** Preorders Open November 8, Pickup & Delivery December 3–4.
 - **Signature Collections section:** Preorders Open November 5, Pickup & Delivery November 26–27.
 
-The site currently uses **November 8** and **December 3–4** from the 2027 Floral Calendar. If Brooke prefers **November 5** and **November 26–27**, update the `winter-heirloom` entry in `data/calendar-2027.js` plus its two static HTML fallback copies in `index.html` (under `#signature` and `#calendar`).
+The site currently uses **November 8** and **December 3–4** from the 2027 Floral Calendar. If Brooke prefers **November 5** and **November 26–27**, update the `winter-heirloom` entry in `data/calendar-2027.js` and its static fallback in `index.html` under `#signature`.

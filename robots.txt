@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sanchezthecoder.github.io/luxton-floral-co/sitemap.xml

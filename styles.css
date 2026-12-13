@@ -1,3 +1,42 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/fonts/cormorant-garamond.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/fonts/cormorant-garamond-italic.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Geist;
+  src: url("assets/fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("assets/fonts/geist-mono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.vbg-mono {
+  font-family: "Geist Mono", monospace;
+}
+.vbg-skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  padding: 12px 16px;
+  z-index: 1000;
+  transform: translateY(calc(-100% - 24px));
+}
+.vbg-skip-link:focus {
+  transform: none;
+}
 *,
 *::before,
 *::after {
@@ -13,13 +52,13 @@
 }
 .vbg-custom-page {
   color-scheme: light dark;
-  --paper: light-dark(#fcf8f0, #1b1713);
-  --linen: light-dark(#f1e9dc, #25201b);
-  --ink: light-dark(#271e16, #f6f0e6);
-  --muted: light-dark(#66594c, #c6b9a9);
-  --rule: light-dark(#cfc5b5, #645847);
-  --clay: light-dark(#795137, #ebb798);
-  --olive: light-dark(#43482d, #dddbb4);
+  --paper: #fcf8f0;
+  --linen: #f1e9dc;
+  --ink: #271e16;
+  --muted: #66594c;
+  --rule: #cfc5b5;
+  --clay: #795137;
+  --olive: #43482d;
   --serif: "Cormorant Garamond", Georgia, serif;
   --gutter: clamp(20px, 4.5vw, 90px);
   --space: clamp(60px, 7vw, 124px);
@@ -31,6 +70,17 @@
     system-ui,
     sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+@media (prefers-color-scheme: dark) {
+  .vbg-custom-page {
+    --paper: #1b1713;
+    --linen: #25201b;
+    --ink: #f6f0e6;
+    --muted: #c6b9a9;
+    --rule: #645847;
+    --clay: #ebb798;
+    --olive: #dddbb4;
+  }
 }
 .vbg-custom-page :is(h1, h2, h3, p, figure, ol, blockquote) {
   margin: 0;
@@ -52,6 +102,11 @@
 .vbg-custom-page a {
   color: inherit;
   text-underline-offset: 5px;
+}
+.vbg-custom-page .vbg-skip-link {
+  background: var(--ink);
+  color: var(--paper);
+  outline-color: var(--ink);
 }
 .vbg-custom-page :is(button, summary) {
   cursor: pointer;
@@ -124,6 +179,8 @@
 .vbg-custom-hero nav {
   display: flex;
   justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
   padding: clamp(14px, 1.9vw, 42px) 4.4vw;
   font-size: clamp(13px, 1.02vw, 19px);
 }
@@ -248,7 +305,7 @@
   .vbg-custom-hero nav {
     max-width: 510px;
     margin: auto;
-    padding: 0 8vw 6px;
+    padding: 0 clamp(16px, 6vw, 36px) 6px;
     font-size: clamp(12px, 3.4vw, 15px);
   }
   .vbg-custom-hero picture {
@@ -335,6 +392,8 @@ html:has(.vbg-custom-viewer[open]) {
   width: min(94vw, 132svh, 1160px);
   max-width: none;
   max-height: 96svh;
+  overscroll-behavior: contain;
+  scroll-padding-block: 50px;
   padding: 0;
   border: 0;
   background: var(--paper);
@@ -403,7 +462,19 @@ html:has(.vbg-custom-viewer[open]) {
 }
 .vbg-custom-viewer-bar button {
   min-height: 44px;
+  min-width: 44px;
   white-space: nowrap;
+}
+.vbg-custom-viewer-bar button:focus-visible {
+  outline-offset: 0;
+}
+.vbg-custom-viewer-bar:last-child button {
+  min-width: 28%;
+  text-align: left;
+}
+.vbg-custom-viewer-bar:last-child button:last-child {
+  text-align: right;
+  justify-content: flex-end;
 }
 #study-season {
   color: var(--clay);
@@ -447,7 +518,13 @@ html:has(.vbg-custom-viewer[open]) {
   .study-info {
     display: contents;
   }
+  .vbg-custom-viewer-bar {
+    position: sticky;
+    z-index: 1;
+    background: var(--paper);
+  }
   .vbg-custom-viewer-bar:first-child {
+    top: 0;
     order: -1;
   }
   .vbg-custom-viewer-bar, .study-description {
@@ -478,6 +555,7 @@ html:has(.vbg-custom-viewer[open]) {
     font-size: 13px;
   }
   .vbg-custom-viewer-bar:last-child {
+    bottom: 0;
     border-top: 1px solid var(--rule);
   }
 }
@@ -650,12 +728,13 @@ html:has(.vbg-custom-viewer[open]) {
 }
 .vbg-custom-almanac #calendar-photo {
   aspect-ratio: 3 / 4;
-  max-width: 54svh;
+  max-width: min(54svh, max(180px, 75svh - 105px));
   margin-inline: auto;
   object-fit: cover;
 }
 .vbg-custom-filters {
   display: flex;
+  flex-wrap: wrap;
   gap: clamp(16px, 2.5vw, 38px);
   margin: 20px 0;
 }
@@ -733,9 +812,21 @@ html:has(.vbg-custom-viewer[open]) {
 #calendar-ledger details[open] summary::after {
   content: "−";
 }
-#calendar-ledger details[open],
-#calendar-ledger details:not([open]) summary:hover {
-  background: color-mix(in srgb, var(--clay) 10%, transparent);
+#calendar-ledger details[open] {
+  background: var(--paper);
+  box-shadow: inset 2px 0 var(--clay);
+}
+@media (hover: hover) {
+  #calendar-ledger details:not([open]) summary:hover {
+    background: color-mix(in srgb, var(--clay) 6%, transparent);
+  }
+  .vbg-custom-viewer-bar button:hover,
+  .vbg-custom-filters button:hover,
+  .occasions button:hover {
+    color: var(--clay);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 #calendar-ledger em {
   font: 400 clamp(12px, .96vw, 16px)/1.45 Geist, sans-serif;
@@ -875,7 +966,7 @@ html:has(.vbg-custom-viewer[open]) {
   font: inherit;
 }
 .vbg-custom-input--invalid {
-  border-color: light-dark(#912e26, #faa49b);
+  border-color: #faa49b;
 }
 .vbg-custom-field-error {
   display: block;
@@ -884,7 +975,7 @@ html:has(.vbg-custom-viewer[open]) {
 }
 .vbg-custom-field-error,
 .vbg-custom-grid .vbg-custom-error {
-  color: light-dark(#912e26, #faa49b);
+  color: #faa49b;
 }
 .vbg-custom-error:empty {
   display: none;
@@ -1058,6 +1149,7 @@ main > section[id] {
   }
   .vbg-custom-jumps a {
     font-size: clamp(12px, 3.45vw, 15px);
+    min-width: 44px;
   }
 }
 @media (max-width: 760px) {
@@ -1119,7 +1211,7 @@ main > section[id] {
     font-variant-numeric: tabular-nums;
   }
   .vbg-custom-pager button {
-    min-width: 48px;
+    min-width: 60px;
     min-height: 48px;
     font-size: 23px;
   }
@@ -1130,8 +1222,11 @@ main > section[id] {
     padding-top: 30px;
   }
   .collection-note .save-date {
-    margin-top: 0;
+    margin-top: 10px;
     font-size: 13px;
+    padding-inline: 24px;
+    border: 1px solid var(--olive);
+    text-decoration: none;
   }
   #signature-grid p {
     font-size: 13px;
@@ -1159,8 +1254,7 @@ main > section[id] {
     text-wrap: balance;
   }
   .release-actions {
-    flex-direction: column;
-    align-items: flex-start;
+    gap: 0 16px;
   }
   .vbg-custom-studio-link {
     margin-top: 8px;
@@ -1222,7 +1316,7 @@ main > section[id] {
   #calendar-ledger summary {
     padding: 15px 8px;
     font-size: clamp(21px, 5.9vw, 29px);
-    grid-template-columns: 21% 1fr 18px;
+    grid-template-columns: max(21%, 2.8em) minmax(0, 1fr) 18px;
   }
   #calendar-ledger.preorder-dates summary {
     grid-template-columns: 13% clamp(34px, 10vw, 48px) minmax(0, 1fr) 18px;
@@ -1245,7 +1339,7 @@ main > section[id] {
     aspect-ratio: 4 / 5;
   }
   #calendar-ledger.preorder-dates .vbg-custom-release {
-    padding: 0 8px 12px calc(13% + 4px + clamp(8px, 2.5vw, 16px));
+    padding: 0 8px 12px calc(13% + 6px + clamp(8px, 2.5vw, 16px));
   }
   .vbg-custom-release {
     display: flex;
@@ -1255,6 +1349,7 @@ main > section[id] {
   }
   .vbg-custom-release img {
     display: block;
+    align-self: flex-start;
     width: 24%;
     aspect-ratio: auto;
   }
@@ -1345,7 +1440,7 @@ main > section[id] {
   align-items: center;
   gap: 12px;
   min-height: 44px;
-  font-size: clamp(12px, 1.12vw, 18px);
+  font-size: clamp(13px, 1.12vw, 18px);
   color: var(--muted);
   border-bottom: 2px solid transparent;
 }
@@ -1464,7 +1559,97 @@ main > section[id] {
     font-size: clamp(23px, 7.1vw, 29px);
     margin: 10px 0 5px;
   }
+  #signature-grid .save-date {
+    margin-top: 4px;
+  }
   #signature-grid :is(p, small) {
     font-size: 12px;
+  }
+}
+
+@media (forced-colors: active) {
+  .vbg-custom-page .vbg-custom-pill,
+  .vbg-custom-hero-copy a,
+  #calendar-ledger details[open] {
+    border: 1px solid ButtonText;
+  }
+  .vbg-custom-page [aria-pressed="true"] {
+    border-color: Highlight;
+    text-decoration: underline;
+  }
+}
+
+#questions {
+  display: grid;
+  grid-template-columns: 4fr 6fr;
+  gap: 7vw;
+  padding-bottom: var(--space);
+  scroll-margin-top: 100px;
+}
+#questions h2 {
+  font-size: clamp(36px, 4.3vw, 72px);
+}
+#questions details {
+  border-bottom: 1px solid var(--rule);
+}
+#questions details:first-child {
+  border-top: 1px solid var(--rule);
+}
+#questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-block: 20px;
+  font: 500 clamp(22px, 1.9vw, 34px)/1.15 var(--serif);
+  letter-spacing: -.025em;
+  list-style: none;
+  text-wrap: pretty;
+}
+#questions summary::-webkit-details-marker {
+  display: none;
+}
+#questions summary::after {
+  content: "+";
+  font: 300 22px/1 Geist, sans-serif;
+}
+#questions details[open] summary::after {
+  content: "−";
+}
+#questions details[open] summary {
+  color: var(--clay);
+}
+#questions p {
+  max-width: 58ch;
+  color: var(--muted);
+  padding: 0 20px 24px 0;
+  line-height: 1.65;
+}
+.studio-updates {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+.studio-updates p {
+  margin-top: 16px;
+  max-width: 44ch;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.studio-updates a {
+  flex-shrink: 0;
+}
+@media (max-width: 760px) {
+  #questions, .studio-updates {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  #questions summary {
+    padding-block: 16px;
+  }
+  .studio-updates a {
+    padding-inline: 12px;
   }
 }
