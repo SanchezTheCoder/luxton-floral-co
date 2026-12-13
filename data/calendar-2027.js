@@ -98,6 +98,7 @@
       const preorderMonth = months[release.preordersOpen.month - 1];
       if (preorderMonth) {
         preorderMonth.events.push({
+          releaseId: release.id,
           kind: release.kind,
           title: release.title,
           phase: "preorder",
@@ -110,6 +111,7 @@
       const pickupMonth = months[release.pickupDelivery.month - 1];
       if (pickupMonth) {
         pickupMonth.events.push({
+          releaseId: release.id,
           kind: release.kind,
           title: release.title,
           phase: "pickup",
