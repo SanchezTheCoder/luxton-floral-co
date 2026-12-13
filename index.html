@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Geist:wght@400..600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
   <link href="assets/vercel-brand.css?v=5" rel="stylesheet">
-  <link href="styles.css?v=17" rel="stylesheet">
+  <link href="styles.css?v=18" rel="stylesheet">
 </head>
 <body class="vbg-report vbg-custom-page">
   <a class="vbg-skip-link" href="#main">Skip to content</a>
@@ -140,15 +140,26 @@
     </section>
 
     <dialog class="vbg-custom-viewer" aria-labelledby="study-heading">
-      <div class="vbg-custom-viewer-bar">
-        <h2 id="study-heading"></h2>
-        <button type="button" data-close>Close ×</button>
-      </div>
       <div id="study-image"></div>
-      <div class="vbg-custom-viewer-bar">
-        <button type="button" data-step="-1">← Previous</button>
-        <span id="study-count" aria-live="polite"></span>
-        <button type="button" data-step="1">Next →</button>
+      <div class="study-info">
+        <div class="vbg-custom-viewer-bar">
+          <span id="study-count"></span>
+          <button type="button" data-photo aria-controls="study-details" aria-expanded="true">Photo only</button>
+          <button type="button" data-close autofocus>Close ×</button>
+        </div>
+        <div id="study-details" class="study-description" aria-live="polite" aria-atomic="true">
+          <p id="study-season"></p>
+          <h2 id="study-heading"></h2>
+          <dl>
+            <div><dt>Preorders open</dt><dd id="study-preorder"></dd></div>
+            <div><dt>Pickup &amp; delivery</dt><dd id="study-pickup"></dd></div>
+          </dl>
+          <button type="button" class="save-date">Save preorder date</button>
+        </div>
+        <div class="vbg-custom-viewer-bar">
+          <button type="button" data-step="-1">← Previous</button>
+          <button type="button" data-step="1">Next →</button>
+        </div>
       </div>
     </dialog>
 
@@ -406,20 +417,57 @@
         sync();
       }
 
+      function saveDateButton(release, button = el("button", "save-date", "Save preorder date")) {
+        button.type = "button";
+        button.title = "Download an all-day calendar event (.ics)";
+        button.setAttribute("aria-label", "Save preorder date for " + release.title + " to calendar");
+        button.onclick = () => {
+          const { month, daySort } = release.preordersOpen;
+          // daySort also orders multiple milestones on the same day.
+          const day = Math.floor(daySort);
+          const date = new Date(Date.UTC(2027, month - 1, day));
+          const compact = value => value.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+          const lines = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//Luxton Floral Co.//2027 Collections//EN",
+            "BEGIN:VEVENT",
+            "UID:" + release.id + "-preorder-2027@luxton-floral-co.github.io",
+            "DTSTAMP:" + compact(new Date()),
+            "DTSTART;VALUE=DATE:" + compact(date).slice(0, 8),
+            "SUMMARY:Luxton Floral Co. - " + release.title + " preorders open",
+            "DESCRIPTION:Pickup and delivery " + release.pickupDelivery.label + " (2027).",
+            "TRANSP:TRANSPARENT",
+            "END:VEVENT",
+            "END:VCALENDAR",
+            ""
+          ];
+          const link = document.createElement("a");
+          link.download = "luxton-" + release.id + "-2027.ics";
+          link.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(lines.join("\r\n"));
+          link.click();
+        };
+        return button;
+      }
+
       function setupStudyViewer() {
         const dialog = document.querySelector(".vbg-custom-viewer");
-        if (!dialog.showModal) return;
+        if (!dialog.showModal || !data) return;
         const images = Array.from(document.querySelectorAll(".vbg-custom-gallery img"));
         let current = 0;
 
         function show(index) {
           current = (index + images.length) % images.length;
           const image = images[current];
-          const title = image.closest("article").querySelector("h3").textContent;
+          const release = data.RELEASES.find(item => item.id === image.closest("article").id);
+          document.getElementById("study-season").textContent = (release.subtitle || "Seasonal Edit") + " · 2027";
+          document.getElementById("study-preorder").textContent = release.preordersOpen.label;
+          document.getElementById("study-pickup").textContent = release.pickupDelivery.label;
+          saveDateButton(release, dialog.querySelector(".save-date"));
           const enlarged = image.cloneNode();
           enlarged.loading = "eager";
           document.getElementById("study-image").replaceChildren(enlarged);
-          document.getElementById("study-heading").textContent = title;
+          document.getElementById("study-heading").textContent = release.title;
           document.getElementById("study-count").textContent = (current + 1) + " / " + images.length;
         }
 
@@ -434,6 +482,21 @@
             show(index);
             dialog.showModal();
           });
+        });
+        const photoToggle = dialog.querySelector("[data-photo]");
+        function setDetails(visible) {
+          dialog.classList.toggle("photo-only", !visible);
+          photoToggle.textContent = visible ? "Photo only" : "Show dates";
+          photoToggle.setAttribute("aria-expanded", visible);
+        }
+        photoToggle.addEventListener("click", () => setDetails(dialog.classList.contains("photo-only")));
+        dialog.addEventListener("close", () => {
+          setDetails(true);
+          const selected = images[current].closest("article");
+          const trigger = selected.querySelector(".vbg-custom-enlarge");
+          if (trigger === document.activeElement) return;
+          trigger.focus({ preventScroll: true });
+          selected.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
         });
         const stage = document.getElementById("study-image");
         let start = null;
@@ -465,7 +528,10 @@
           const card = document.getElementById(release.id);
           const title = card.querySelector("h3");
           title.textContent = release.title;
-          if (release.tagline) title.after(el("div", "collection-line", release.tagline));
+          if (release.kind === "signature") {
+            title.after(el("div", "collection-line", release.tagline));
+            title.parentElement.append(saveDateButton(release));
+          }
           card.querySelector("p span").textContent = release.preordersOpen.label;
           card.querySelector("small span").textContent = release.pickupDelivery.label;
         }
@@ -500,9 +566,11 @@
               ? "Pickup & delivery " + release.pickupDelivery.label
               : "Preorders open " + release.preordersOpen.label;
             const note = el("p", "", related);
-            const link = el("a", "", release.subtitle || "View seasonal edit");
+            const link = el("a", "", release.kind === "signature" ? "View collection" : "View seasonal edit");
             link.href = "#" + release.id;
-            note.append(link);
+            const actions = el("span", "release-actions");
+            actions.append(link, saveDateButton(release));
+            note.append(actions);
             const preview = document.getElementById(release.id).querySelector("img").cloneNode();
             preview.alt = "";
             const panel = el("div", "vbg-custom-release");

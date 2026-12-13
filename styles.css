@@ -279,59 +279,187 @@ html:has(.vbg-custom-viewer[open]) {
   overflow: hidden;
 }
 .vbg-custom-viewer {
-  width: min(94vw, 81svh, 960px);
+  width: min(94vw, 132svh, 1160px);
   max-width: none;
   max-height: 96svh;
-  padding: 0 clamp(12px, 2vw, 28px);
+  padding: 0;
   border: 0;
   background: var(--paper);
   color: var(--ink);
 }
-.vbg-custom-viewer::backdrop {
-  background: #21150fc9;
+.vbg-custom-viewer[open] {
+  display: grid;
+  grid-template-columns: 52% 48%;
 }
-.vbg-custom-viewer-bar {
+.vbg-custom-viewer::backdrop {
+  background: #211b15c9;
+}
+#study-image {
+  touch-action: pan-y pinch-zoom;
+  align-self: center;
+  background: var(--linen);
+}
+#study-image img {
+  height: min(92svh, 71vw, 880px);
+  object-fit: contain;
+}
+.study-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px clamp(22px, 3.5vw, 60px);
+}
+.vbg-custom-viewer-bar,
+.study-description dl div {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 60px;
+  gap: 10px;
+  color: var(--muted);
   font-size: 14px;
 }
-.vbg-custom-viewer-bar h2 {
-  font-size: clamp(22px, 4svh, 36px);
+.vbg-custom-viewer-bar [data-photo] {
+  margin-left: auto;
+  margin-right: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.vbg-custom-viewer.photo-only[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(96vw, max(300px, 80svh));
+}
+.photo-only .study-info {
+  display: contents;
+}
+.photo-only .vbg-custom-viewer-bar {
+  padding-inline: 16px;
+}
+.photo-only .vbg-custom-viewer-bar:first-child {
+  order: -1;
+}
+.photo-only #study-image {
+  width: 100%;
+}
+.photo-only #study-image img {
+  height: calc(96svh - 100px);
+  min-height: 0;
+}
+.photo-only .study-description {
+  display: none;
 }
 .vbg-custom-viewer-bar button {
   min-height: 44px;
   white-space: nowrap;
 }
-#study-image {
-  touch-action: pan-y pinch-zoom;
+#study-season {
+  color: var(--clay);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .13em;
 }
-#study-image img {
-  height: auto;
-  max-height: calc(94svh - 130px);
-  object-fit: contain;
+#study-heading {
+  margin: 12px 0 26px;
+  font-size: clamp(32px, 4vw, 64px);
 }
-@media (orientation: landscape) and (max-height: 540px) {
+.study-description dl {
+  margin: 0 0 16px;
+}
+.study-description dl div {
+  padding-block: 12px;
+  border-top: 1px solid var(--rule);
+}
+.study-description dd {
+  margin: 0;
+  color: var(--ink);
+  font: 500 clamp(19px, 1.6vw, 26px)/1.1 var(--serif);
+}
+.vbg-custom-page .save-date {
+  color: var(--olive);
+  min-height: 44px;
+  font: 500 14px/1.4 Geist, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+.collection-note .save-date {
+  margin-top: 10px;
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 520px) {
   .vbg-custom-viewer[open] {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: 14px;
-    width: min(96vw, 148svh);
-    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    width: min(96vw, 520px);
+  }
+  .study-info {
+    display: contents;
+  }
+  .vbg-custom-viewer-bar:first-child {
+    order: -1;
+  }
+  .vbg-custom-viewer-bar, .study-description {
+    padding-inline: 16px;
   }
   #study-image {
-    grid-row: 1 / 3;
+    width: 100%;
   }
   #study-image img {
-    max-height: calc(94svh - 24px);
-    width: auto;
-    max-width: 40vw;
+    height: min(125vw, 94svh - 290px);
+    min-height: 130px;
   }
-  .vbg-custom-viewer-bar {
-    flex-wrap: wrap;
+  .study-description {
+    margin-top: 12px;
+  }
+  #study-season {
+    font-size: 10px;
+  }
+  #study-heading {
+    margin: 5px 0 10px;
+    font-size: clamp(24px, 6.8vw, 32px);
+  }
+  .study-description dl {
+    margin: 0;
+  }
+  .study-description dl div {
+    padding-block: 5px;
+    font-size: 13px;
+  }
+  .vbg-custom-viewer-bar:last-child {
+    border-top: 1px solid var(--rule);
+  }
+}
+@media (min-width: 521px) and (orientation: landscape) and (max-height: 560px) {
+  .vbg-custom-viewer:not(.photo-only) [data-photo] {
+    display: none;
+  }
+  .vbg-custom-viewer {
+    width: min(96vw, 160svh);
+  }
+  .vbg-custom-viewer[open] {
+    grid-template-columns: 43% 57%;
+  }
+  #study-image img {
+    height: 94svh;
+  }
+  .study-info {
+    padding: 0 14px;
+  }
+  #study-heading {
+    font-size: 25px;
+    margin: 4px 0 10px;
+  }
+  #study-season {
+    font-size: 10px;
+  }
+  .study-description dl {
+    margin: 0;
+  }
+  .study-description dl div {
+    font-size: 12px;
+    padding: 5px 0;
+  }
+  .study-description dd {
+    font-size: 17px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -512,9 +640,17 @@ html:has(.vbg-custom-viewer[open]) {
   padding: 0 16px 20px 20%;
   font-size: 14px;
 }
-.vbg-custom-release a {
-  display: inline-block;
-  margin-inline-start: 1em;
+.release-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  align-items: center;
+  margin-top: 6px;
+}
+.release-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .vbg-custom-release img {
   display: none;
@@ -795,12 +931,8 @@ html:has(.vbg-custom-viewer[open]) {
     align-items: center;
     min-height: 46px;
   }
-  .vbg-custom-viewer-bar h2 {
-    font-size: clamp(22px, 7vw, 32px);
-  }
-  .vbg-custom-viewer-bar {
-    font-size: 15px;
-  }
+
+
   .vbg-custom-gallery .vbg-custom-enlarge::after {
     width: 28px;
     line-height: 28px;
@@ -856,6 +988,10 @@ html:has(.vbg-custom-viewer[open]) {
   #edits {
     padding-top: 30px;
   }
+  .collection-note .save-date {
+    margin-top: 0;
+    font-size: 13px;
+  }
   #signature-grid p {
     font-size: 13px;
     color: var(--clay);
@@ -881,11 +1017,9 @@ html:has(.vbg-custom-viewer[open]) {
     margin-top: 24px;
     text-wrap: balance;
   }
-  #calendar-ledger .vbg-custom-release a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    margin: 0;
+  .release-actions {
+    flex-direction: column;
+    align-items: flex-start;
   }
   .vbg-custom-studio-link {
     margin-top: 8px;
