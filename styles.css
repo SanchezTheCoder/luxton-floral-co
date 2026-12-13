@@ -13,15 +13,13 @@
 }
 .vbg-custom-page {
   color-scheme: light dark;
-  --wine: #481e29;
-  --silk: #fff6e8;
-  --paper: light-dark(#faf7f0, #1b1713);
+  --paper: light-dark(#fcf8f0, #1b1713);
   --linen: light-dark(#f1e9dc, #25201b);
   --ink: light-dark(#271e16, #f6f0e6);
   --muted: light-dark(#66594c, #c6b9a9);
   --rule: light-dark(#cfc5b5, #645847);
-  --clay: light-dark(#713045, #ebb798);
-  --olive: light-dark(#481e29, #dddbb4);
+  --clay: light-dark(#795137, #ebb798);
+  --olive: light-dark(#43482d, #dddbb4);
   --serif: "Cormorant Garamond", Georgia, serif;
   --gutter: clamp(20px, 4.5vw, 90px);
   --space: clamp(60px, 7vw, 124px);
@@ -104,8 +102,8 @@
   color: var(--paper);
 }
 .vbg-custom-hero {
-  background: var(--wine);
-  color: var(--silk);
+  background: var(--linen);
+  color: var(--ink);
   display: grid;
   grid-template-columns: 44% 56%;
   grid-template-rows: auto 1fr auto;
@@ -575,15 +573,15 @@ html:has(.vbg-custom-viewer[open]) {
 }
 #floral-list, .vbg-custom-footer {
   color-scheme: dark;
-  --ink: var(--silk);
-  --paper: var(--wine);
-  --muted: #e2cfc6;
+  --ink: #fff7ea;
+  --paper: #302a21;
+  --muted: #d7ccbb;
   --olive: #f4ead8;
   color: var(--ink);
   background: var(--paper);
 }
 #floral-list {
-  border-bottom: 1px solid #855965;
+  border-bottom: 1px solid #65594a;
 }
 
 .vbg-custom-grid {
