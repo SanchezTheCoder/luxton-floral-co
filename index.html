@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Geist:wght@400..600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
   <link href="assets/vercel-brand.css?v=5" rel="stylesheet">
-  <link href="styles.css?v=15" rel="stylesheet">
+  <link href="styles.css?v=16" rel="stylesheet">
 </head>
 <body class="vbg-report vbg-custom-page">
   <a class="vbg-skip-link" href="#main">Skip to content</a>
@@ -40,7 +40,6 @@
         <img src="assets/stanton-window.webp" alt="Peach garden roses, burgundy cosmos and grasses in a clay jar by a window overlooking cotton fields." fetchpriority="high">
       </picture>
       <header>
-        <a class="vbg-custom-wordmark" href="#main">Luxton Floral Co.<span>Stanton, Texas</span></a>
         <nav aria-label="Primary">
           <a href="#signature">Collections</a>
           <a href="#calendar">Calendar</a>
@@ -48,10 +47,11 @@
           <a href="#floral-list">Floral List</a>
         </nav>
       </header>
+      <h1 id="hero-heading">Luxton <em>Floral Co.</em></h1>
       <div class="vbg-custom-hero-copy">
-        <p class="vbg-custom-opening">Opening in 2027</p>
-        <h1 id="hero-heading">Seasonal <span>flowers for</span><br> <em>West Texas.</em></h1>
-        <a class="vbg-custom-pill" href="#signature">View collections ↓</a>
+        <p class="vbg-custom-opening">Stanton, Texas &nbsp; · &nbsp; Opening 2027</p>
+        <p class="cover-line">Seasonal flowers for West Texas.</p>
+        <a href="#signature">Explore the collections</a>
       </div>
     </section>
 
@@ -66,26 +66,36 @@
     <section id="signature" class="vbg-custom-container" aria-labelledby="signature-heading">
       <div class="vbg-custom-heading">
         <h2 id="signature-heading">Signature <em>Collections</em></h2>
-        <p>For Valentine’s Day, Mother’s Day and the holidays.</p>
+        <div class="occasions" role="group" aria-label="Choose an occasion" hidden>
+          <button type="button" aria-controls="love-letter">Valentine’s Day</button>
+          <button type="button" aria-controls="all-because-of-her">Mother’s Day</button>
+          <button type="button" aria-controls="winter-heirloom">Winter</button>
+        </div>
       </div>
       <div id="signature-grid" class="vbg-custom-gallery" role="group" aria-labelledby="signature-heading">
         <article id="love-letter">
           <img src="assets/love-letter.webp?v=9" alt="Crimson garden roses, dark cosmos and prairie grasses in a low stone bowl" loading="lazy" width="1086" height="1448">
-          <h3>The Love Letter</h3>
-          <p>Preorders open <span>January 18</span></p>
-          <small>Pickup &amp; delivery <span>February 12–14</span></small>
+          <div class="collection-note">
+            <h3>The Love Letter</h3>
+            <p>Preorders open <span>January 18</span></p>
+            <small>Pickup &amp; delivery <span>February 12–14</span></small>
+          </div>
         </article>
         <article id="all-because-of-her">
           <img src="assets/all-because-of-her.webp?v=9" alt="Blush peonies, apricot roses and white cosmos by a sunlit ranch window" loading="lazy" width="1086" height="1448">
-          <h3>All Because of Her</h3>
-          <p>Preorders open <span>April 16</span></p>
-          <small>Pickup &amp; delivery <span>May 7–8</span></small>
+          <div class="collection-note">
+            <h3>All Because of Her</h3>
+            <p>Preorders open <span>April 16</span></p>
+            <small>Pickup &amp; delivery <span>May 7–8</span></small>
+          </div>
         </article>
         <article id="winter-heirloom">
           <img src="assets/winter-heirloom.webp?v=9" alt="Juniper wreath with grasses, ivory berries and a cinnamon velvet ribbon" loading="lazy" width="1086" height="1448">
-          <h3>The Winter Heirloom</h3>
-          <p>Preorders open <span>November 8</span></p>
-          <small>Pickup &amp; delivery <span>December 3–4</span></small>
+          <div class="collection-note">
+            <h3>The Winter Heirloom</h3>
+            <p>Preorders open <span>November 8</span></p>
+            <small>Pickup &amp; delivery <span>December 3–4</span></small>
+          </div>
         </article>
       </div>
       <div class="vbg-custom-pager" hidden>
@@ -351,6 +361,20 @@
         const [previous, next] = pager.querySelectorAll("button");
         const count = pager.querySelector("span");
         const slides = Array.from(track.children);
+        const occasions = document.querySelector(".occasions");
+        const choices = Array.from(occasions.querySelectorAll("button"));
+        const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+        function selectSlide(slide) {
+          const offset = slide.getBoundingClientRect().left - track.getBoundingClientRect().left;
+          track.scrollTo({
+            left: track.scrollLeft + offset - (track.clientWidth - slide.offsetWidth) / 2,
+            behavior: reduceMotion.matches ? "instant" : "smooth"
+          });
+        }
+        choices.forEach(button => {
+          button.addEventListener("click", () => selectSlide(document.getElementById(button.getAttribute("aria-controls"))));
+        });
+        occasions.hidden = false;
         let active = -1;
 
         function sync() {
@@ -361,6 +385,9 @@
           });
           if (index < 0 || active === index) return;
           slides.forEach((slide, i) => slide.toggleAttribute("data-current", i === index));
+          choices.forEach(button => {
+            button.setAttribute("aria-pressed", button.getAttribute("aria-controls") === slides[index].id);
+          });
           active = index;
           count.textContent = (index + 1) + " / " + slides.length;
           previous.disabled = index === 0;
@@ -369,7 +396,7 @@
         function move(step) {
           const slide = slides[active + step];
           if (!slide) return;
-          track.scrollTo({ left: slide.offsetLeft - slides[0].offsetLeft });
+          selectSlide(slide);
         }
         previous.addEventListener("click", () => move(-1));
         next.addEventListener("click", () => move(1));
@@ -436,7 +463,9 @@
       function renderCollections() {
         for (const release of data.RELEASES) {
           const card = document.getElementById(release.id);
-          card.querySelector("h3").textContent = release.title;
+          const title = card.querySelector("h3");
+          title.textContent = release.title;
+          if (release.tagline) title.after(el("div", "collection-line", release.tagline));
           card.querySelector("p span").textContent = release.preordersOpen.label;
           card.querySelector("small span").textContent = release.pickupDelivery.label;
         }

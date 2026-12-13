@@ -2,7 +2,7 @@
 name: luxton-floral-co-design-guidelines
 description: "Marketing and pre-launch landing page specification for Luxton Floral Co. (@luxtonfloralco), built on assets/vercel-brand.css with a warm West Texas editorial palette and typography."
 metadata:
-  version: "4.4.0"
+  version: "5.0.0"
   foundation: "https://vercel.com/design.md"
   stylesheet: "assets/vercel-brand.css"
   brand_source: "https://www.instagram.com/luxtonfloralco"
@@ -24,15 +24,15 @@ Grounded in the structural discipline, spacing scale, grid, and accessibility de
 
 ## Approved art direction
 
-Combine the sunlit West Texas interior, The Collection Index, The Almanac and At the Worktable. Use warm ivory paper, sand-colored sections, espresso type, terracotta date accents and muted olive actions. Keep the Permian Basin setting visible through materials and light, with a flat prairie horizon and restrained ranch details. Use Cormorant Garamond for the masthead, headlines, dates and founder’s note. Keep Geist for functional text. Preserve the system dark theme on reading surfaces and maintain fixed foreground contrast over photography.
+Combine the sunlit West Texas interior, The Collection Index, The Almanac and At the Worktable. Use cotton paper (#faf7f0), linen (#f1e9dc), walnut (#271e16), burgundy cosmos (#481e29), silk (#fff6e8) and dried plum (#713045). Keep the Permian Basin setting visible through materials and light, with a flat prairie horizon and restrained ranch details. Use Cormorant Garamond for the masthead, headlines, dates and founder’s note. Keep Geist for functional text. Preserve the system dark theme on reading surfaces and maintain fixed foreground contrast over photography.
 
 Use local research only to inform original imagery. Never source third-party photographs for the website. Keep illustrations separate from claims about actual studio premises or products.
 
-- **Opening** — Use the ivory masthead over a separate still life of peach roses and burgundy cosmos beside a cotton field. Lead with the opening year and a link to the collections. Keep Floral List in the masthead. On phones, frame the jar and window together and set the headline below the photograph.
-- **Collections** — Show full arrangements for the three signature photographs and botanical details for the four seasonal studies. Keep preorder and fulfillment dates separate. Each photograph opens a keyboard-accessible full-size gallery. On phones, center one signature study at a time with native swipe, arrow buttons and a position count. Pair seasonal edits in two columns. Reveal the section navigation as the hero scrolls away. Respect reduced motion for the galleries, navigation and calendar. Imagery is illustrative.
+- **Opening** — Use a two-line Luxton Floral Co. wordmark in silk on burgundy alongside the Stanton window. On phones, set the wordmark on one line above the photograph. Lead into the collections with the opening year and a single text link. Keep Floral List in the masthead. On phones, frame the jar and window together and set the headline below the photograph.
+- **Collections** — Let customers choose an occasion. Keep the selected occasion synchronized with swipes, keyboard navigation, and calendar links. Show the full arrangement with its seasonal note and both dates on desktop. Reserve the photo grid for the four seasonal studies. Keep preorder and fulfillment dates separate. Each photograph opens a keyboard-accessible full-size gallery. On phones, center one signature study at a time with native swipe, arrow buttons and a position count. Pair seasonal edits in two columns. Reveal the section navigation as the hero scrolls away. Respect reduced motion for the galleries, navigation and calendar. Imagery is illustrative.
 - **Calendar** — Start with seven preorders. Retain Signature, Edits and All dates. Expand each row for the other milestone and a link to the collection. Desktop uses a sticky companion image and phones show the image within the expanded row.
 - **Studio** — Follow the calendar directly with Brooke’s note and the cut stems on worn wood. Keep her linked name free of symbols. Show the note first on phones.
-- **Floral List** — Unify the form and footer on espresso with warm ivory type. Preserve the existing local-only form and January offer behavior. No email integration is configured.
+- **Floral List** — Unify the form and footer on burgundy with silk type. Preserve the existing local-only form and January offer behavior. No email integration is configured.
 
 ## Maintenance
 

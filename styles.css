@@ -13,13 +13,15 @@
 }
 .vbg-custom-page {
   color-scheme: light dark;
-  --paper: light-dark(#fcf8f0, #1b1713);
+  --wine: #481e29;
+  --silk: #fff6e8;
+  --paper: light-dark(#faf7f0, #1b1713);
   --linen: light-dark(#f1e9dc, #25201b);
   --ink: light-dark(#271e16, #f6f0e6);
   --muted: light-dark(#66594c, #c6b9a9);
   --rule: light-dark(#cfc5b5, #645847);
-  --clay: light-dark(#89412b, #ebb798);
-  --olive: light-dark(#43482d, #dddbb4);
+  --clay: light-dark(#713045, #ebb798);
+  --olive: light-dark(#481e29, #dddbb4);
   --serif: "Cormorant Garamond", Georgia, serif;
   --gutter: clamp(20px, 4.5vw, 90px);
   --space: clamp(60px, 7vw, 124px);
@@ -44,6 +46,10 @@
   font-size: clamp(40px, 5vw, 84px);
   font-weight: 400;
   text-wrap: balance;
+}
+.vbg-custom-page h2 em {
+  font: inherit;
+  font-style: italic;
 }
 .vbg-custom-page a {
   color: inherit;
@@ -98,121 +104,132 @@
   color: var(--paper);
 }
 .vbg-custom-hero {
+  background: var(--wine);
+  color: var(--silk);
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  color: #302014;
-  background: #fcf8f0;
+  grid-template-columns: 44% 56%;
+  grid-template-rows: auto 1fr auto;
+  text-align: center;
 }
-.vbg-custom-hero picture,
-.vbg-custom-hero-copy {
-  grid-area: 2 / 1;
+.vbg-custom-hero picture {
+  position: relative;
+  grid-area: 1 / 2 / 4 / 3;
+  min-height: clamp(520px, 50vw, 93svh);
 }
 .vbg-custom-hero img {
-  aspect-ratio: 1672 / 941;
-}
-.vbg-custom-hero-copy {
-  position: relative;
-  align-self: center;
-  padding-left: var(--gutter);
-  width: fit-content;
-}
-.vbg-custom-hero header {
-  position: relative;
-  margin-inline: var(--gutter);
-  min-height: clamp(108px, 9vw, 180px);
-  display: flex;
-  align-items: center;
-}
-.vbg-custom-hero header a {
-  text-decoration: none;
-}
-.vbg-custom-wordmark {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  text-align: center;
-  white-space: nowrap;
-  font: 500 clamp(32px, 3.7vw, 72px)/1 var(--serif);
-  letter-spacing: -0.035em;
-}
-.vbg-custom-wordmark span,
-.vbg-custom-hero nav,
-.vbg-custom-hero .vbg-custom-pill,
-.vbg-custom-worktable p {
-  font: 500 clamp(11px, 1vw, 18px)/1.4 var(--serif);
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-}
-.vbg-custom-wordmark span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.2em;
-  font-size: clamp(10px, 0.84vw, 16px);
-  margin-top: 0.75em;
-}
-.vbg-custom-wordmark span::before,
-.vbg-custom-wordmark span::after {
-  content: "";
-  width: 3.5em;
-  border-top: 1px solid;
-  opacity: 0.7;
+  inset: 0;
+  height: 100%;
+  object-position: 93% center;
 }
 .vbg-custom-hero nav {
-  width: 100%;
   display: flex;
-  align-items: center;
-  gap: 2.5vw;
+  justify-content: center;
+  gap: clamp(18px, 2.4vw, 54px);
+  padding-block: 2vw;
+  font-size: clamp(13px, 1vw, 18px);
 }
-.vbg-custom-hero nav a {
-  display: flex;
+.vbg-custom-hero nav a,
+.vbg-custom-hero-copy a {
+  display: inline-flex;
   align-items: center;
-  min-height: 46px;
-}
-.vbg-custom-hero nav a:nth-child(2) {
-  margin-right: auto;
+  min-height: 44px;
+  text-decoration: none;
 }
 .vbg-custom-hero nav a:hover {
   text-decoration: underline;
 }
 .vbg-custom-hero h1 {
-  font-size: 5.35vw;
-  line-height: 0.99;
-  font-weight: 400;
-}
-.vbg-custom-hero .vbg-custom-pill {
-  margin-top: 2.5vw;
-  background: #423b2c;
-  color: #fffbf4;
-  padding-inline: 2em;
-  font: 500 clamp(11px, .86vw, 16px)/1.4 Geist, sans-serif;
-  letter-spacing: .13em;
-}
-.vbg-custom-hero .vbg-custom-pill:hover {
-  background: #302014;
-  color: #fff9ed;
-}
-.vbg-custom-hero .vbg-custom-pill:focus-visible {
-  outline-color: currentColor;
-}
-.vbg-custom-hero h1 span {
-  display: block;
-}
-.vbg-custom-hero h1 br {
-  display: none;
+  align-self: center;
+  font-size: 11.6vw;
+  letter-spacing: -.065em;
+  font-weight: 500;
+  line-height: .82;
+  padding: 3vw 0;
 }
 .vbg-custom-hero h1 em {
   display: block;
-  color: #6c301c;
+  font: italic 400 7.9vw/.82 var(--serif);
+  margin: .14em 0 0 .7em;
+  letter-spacing: -.055em;
 }
-.vbg-custom-page .vbg-custom-opening {
-  margin-bottom: clamp(12px, 1.4vw, 28px);
-  font: 500 clamp(11px, .85vw, 16px)/1.45 Geist, sans-serif;
-  letter-spacing: .19em;
+.vbg-custom-hero-copy {
+  padding: 3vw 12px 4vw;
+}
+.vbg-custom-opening,
+.vbg-custom-worktable p {
+  font: 500 clamp(10px, .82vw, 15px)/1.55 Geist, sans-serif;
   text-transform: uppercase;
-  color: #673c27;
+  letter-spacing: .17em;
+}
+.vbg-custom-hero .cover-line {
+  margin: 12px 0 16px;
+  font: 400 2.45vw/1.14 var(--serif);
+  letter-spacing: -.02em;
+}
+.vbg-custom-hero-copy a {
+  font-size: clamp(13px, 1.02vw, 18px);
+  border-bottom: 1px solid;
+  gap: 1.5em;
+}
+.vbg-custom-hero-copy a::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+@media (max-width: 960px) {
+  .vbg-custom-hero nav {
+    gap: 1.7vw;
+    font-size: 12px;
+  }
+  .vbg-custom-hero picture {
+    min-height: 48vw;
+  }
+  .vbg-custom-hero .cover-line {
+    font-size: 2.8vw;
+  }
+}
+@media (max-width: 760px) {
+  .vbg-custom-hero {
+    grid-template-columns: 100%;
+    grid-template-rows: auto;
+  }
+  .vbg-custom-hero h1 {
+    grid-row: 1;
+    font-size: clamp(40px, 12.6vw, 74px);
+    padding: 26px 0 10px;
+    letter-spacing: -.05em;
+  }
+  .vbg-custom-hero h1 em {
+    display: inline;
+    font-size: clamp(35px, 11vw, 64px);
+    margin: 0;
+  }
+  .vbg-custom-hero nav {
+    gap: 5vw;
+    padding: 0 0 7px;
+    font-size: clamp(12px, 3.4vw, 15px);
+  }
+  .vbg-custom-hero picture {
+    grid-area: 3 / 1;
+    min-height: 0;
+    height: clamp(80vw, min(98vw, 100svh - 320px), 530px);
+  }
+  .vbg-custom-hero-copy {
+    padding: 24px 8px 30px;
+  }
+  .vbg-custom-hero .cover-line {
+    font-size: clamp(30px, 8.9vw, 46px);
+    max-width: 13em;
+    margin: 10px auto;
+    text-wrap: balance;
+  }
 }
 #signature {
+  scroll-margin-top: 0;
   padding-top: var(--space);
 }
 .vbg-custom-heading {
@@ -328,7 +345,7 @@ html:has(.vbg-custom-viewer[open]) {
   .vbg-custom-jumps:not([hidden]) {
     animation: show-nav .24s ease-out;
   }
-  #signature-grid :is(h3, p, small) {
+  #signature-grid .collection-note {
     transition: opacity .22s;
   }
   .vbg-custom-viewer[open],
@@ -558,15 +575,15 @@ html:has(.vbg-custom-viewer[open]) {
 }
 #floral-list, .vbg-custom-footer {
   color-scheme: dark;
-  --ink: #fff7ea;
-  --paper: #302a21;
-  --muted: #d7ccbb;
+  --ink: var(--silk);
+  --paper: var(--wine);
+  --muted: #e2cfc6;
   --olive: #f4ead8;
   color: var(--ink);
   background: var(--paper);
 }
 #floral-list {
-  border-bottom: 1px solid #65594a;
+  border-bottom: 1px solid #855965;
 }
 
 .vbg-custom-grid {
@@ -726,26 +743,6 @@ html:has(.vbg-custom-viewer[open]) {
   .vbg-custom-grid {
     gap: 4vw;
   }
-  .vbg-custom-hero .vbg-custom-pill {
-    background: #403523;
-    color: #fffaf2;
-    border-color: transparent;
-    letter-spacing: .1em;
-  }
-  .vbg-custom-hero nav {
-    gap: 1.65vw;
-    letter-spacing: .08em;
-  }
-}
-@media (min-width: 701px) and (max-width: 1000px) {
-  .vbg-custom-hero .vbg-custom-pill {
-    padding-inline: 1em;
-    font-size: 12px;
-  }
-  .vbg-custom-wordmark span::before,
-  .vbg-custom-wordmark span::after {
-    width: 1.5em;
-  }
 }
 .vbg-custom-pager {
   display: none;
@@ -816,7 +813,7 @@ html:has(.vbg-custom-viewer[open]) {
     padding-top: 38px;
   }
   #signature .vbg-custom-heading {
-    margin-bottom: 20px;
+    margin-bottom: 14px;
   }
   #signature-grid {
     --card: min(83vw, 410px, max(68vw, 75svh - 208px));
@@ -833,9 +830,9 @@ html:has(.vbg-custom-viewer[open]) {
     flex: none;
     width: var(--card);
     scroll-snap-align: center;
-    scroll-snap-stop: always;
+    scroll-snap-stop: normal;
   }
-  #signature-grid:has([data-current]) article:not([data-current]) :is(h3, p, small) {
+  #signature-grid:has([data-current]) article:not([data-current]) .collection-note {
     opacity: 0;
   }
   #signature-grid .vbg-custom-enlarge:focus-visible {
@@ -1015,80 +1012,107 @@ html:has(.vbg-custom-viewer[open]) {
     display: block;
   }
 }
-@media (max-width: 700px) and (orientation: portrait), (max-width: 520px) {
-  .vbg-custom-hero-copy {
-    grid-area: 3 / 1;
-    text-align: center;
-    padding: 26px 8px 32px;
-    background: #f1e9dc;
-    width: 100%;
+
+.occasions {
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 60px);
+  margin-top: clamp(12px, 1.6vw, 30px);
+}
+.occasions button {
+  min-height: 44px;
+  font-size: clamp(12px, 1.12vw, 18px);
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.occasions [aria-pressed="true"] {
+  color: var(--clay);
+  border-color: currentColor;
+}
+.collection-line {
+  display: none;
+}
+@media (min-width: 761px) {
+  #signature {
+    max-width: clamp(740px, 122svh + 2 * var(--gutter), 1480px);
+    padding-top: clamp(40px, 7svh, 98px);
   }
-  .vbg-custom-hero h1 span {
-    display: inline;
+  #signature .vbg-custom-heading {
+    margin-bottom: clamp(18px, 3svh, 42px);
   }
-  .vbg-custom-hero img {
-    aspect-ratio: 1.16;
-    object-position: 95% center;
+  #signature-heading {
+    font-size: clamp(40px, min(5vw, 8svh), 84px);
   }
-  .vbg-custom-hero header {
-    flex-direction: column;
-    padding-top: 18px;
+  .occasions {
+    margin-top: 1.6svh;
   }
-  .vbg-custom-wordmark {
-    position: static;
-    transform: none;
-    font-size: clamp(34px, 9vw, 48px);
+  #signature-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 0;
   }
-  .vbg-custom-wordmark span {
-    margin-top: 7px;
+  #signature-grid article {
+    scroll-snap-align: center;
+    flex: 0 0 100%;
+    display: grid;
+    grid-template-columns: 42% 58%;
+    background: var(--linen);
+    align-items: center;
   }
-  .vbg-custom-hero nav {
-    justify-content: center;
-    gap: 5vw;
-    margin-top: 6px;
-    font: 500 clamp(12px, 3.45vw, 15px)/1.4 Geist, sans-serif;
-    text-transform: none;
-    letter-spacing: .035em;
+  #signature-grid .vbg-custom-enlarge:focus-visible {
+    outline-offset: -5px;
   }
-  .vbg-custom-hero nav a:nth-child(2) {
-    margin-right: 0;
+  #signature-grid h3 {
+    margin: 0;
+    font-size: clamp(34px, min(4.4vw, 6.6svh), 74px);
+    text-wrap: balance;
   }
-  .vbg-custom-hero h1 {
-    font-size: clamp(34px, 10.5vw, 60px);
+  .collection-note {
+    padding: 24px 7%;
   }
-  .vbg-custom-hero .vbg-custom-pill {
-    margin-top: 4vw;
-    min-height: 48px;
-    font: 500 12px/1.4 Geist, sans-serif;
-    letter-spacing: 0.14em;
+  .collection-line {
+    display: block;
+    font: italic 400 clamp(20px, 1.8vw, 33px)/1.2 var(--serif);
+    margin: .8em auto 2em;
+    text-wrap: balance;
   }
-  .vbg-custom-page .vbg-custom-opening {
-    margin-bottom: 10px;
+  .collection-note :is(p, small) {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    width: min(100%, 28em);
+    margin: auto;
+    padding-block: 1em;
+    border-top: 1px solid var(--rule);
+    font-size: clamp(13px, min(1.06vw, 1.8svh), 18px);
+    color: var(--muted);
+  }
+  .collection-note span {
+    font: 500 1.48em/1.1 var(--serif);
+    color: var(--ink);
   }
 }
-@media (min-width: 521px) and (max-width: 700px) and (orientation: landscape) {
-  .vbg-custom-hero header {
-    min-height: 78px;
+
+@media (max-width: 760px) and (max-height: 700px) {
+  #signature {
+    padding-top: 18px;
   }
-  .vbg-custom-wordmark span::before,
-  .vbg-custom-wordmark span::after {
-    display: none;
+  #signature .vbg-custom-heading {
+    margin-bottom: 6px;
   }
-  .vbg-custom-hero h1 {
-    font-size: 5.3vw;
+  .occasions {
+    margin-top: 4px;
   }
-  .vbg-custom-hero nav {
-    letter-spacing: 0.04em;
-    font-size: 10px;
+  #signature-grid {
+    --card: min(79vw, max(210px, 72svh - 200px));
   }
-  .vbg-custom-wordmark {
-    left: 50%;
-    font-size: 4.4vw;
+  #signature-grid h3 {
+    font-size: clamp(23px, 7.1vw, 29px);
+    margin: 10px 0 5px;
   }
-  .vbg-custom-hero .vbg-custom-pill {
-    letter-spacing: .065em;
-    padding: 10px;
-    font-size: 11px;
-    min-height: 44px;
+  #signature-grid :is(p, small) {
+    font-size: 12px;
   }
 }
