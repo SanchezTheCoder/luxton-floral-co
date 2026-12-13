@@ -2,7 +2,7 @@
 name: luxton-floral-co-design-guidelines
 description: "Marketing and pre-launch landing page specification for Luxton Floral Co. (@luxtonfloralco), built on assets/vercel-brand.css with a warm West Texas editorial palette and typography."
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
   foundation: "https://vercel.com/design.md"
   stylesheet: "assets/vercel-brand.css"
   brand_source: "https://www.instagram.com/luxtonfloralco"
@@ -28,11 +28,11 @@ Combine the sunlit West Texas interior, The Collection Index, The Almanac and At
 
 Use local research only to inform original imagery. Never source third-party photographs for the website. Keep illustrations separate from claims about actual studio premises or products.
 
-- **Opening** — Use the ivory masthead over a separate still life of peach roses and burgundy cosmos beside a cotton field. On phones, frame the jar and window together and set the headline below the photograph.
-- **Collections** — Show full arrangements for the three signature photographs and botanical details for the four seasonal studies. Keep preorder and fulfillment dates separate. Each photograph opens a keyboard-accessible full-size gallery. On phones, center one signature study at a time with native swipe, arrow buttons and a position count. Pair seasonal edits in two columns. Keep the section navigation visible after the masthead scrolls away. Imagery is illustrative.
+- **Opening** — Use the ivory masthead over a separate still life of peach roses and burgundy cosmos beside a cotton field. Lead with the opening year and a link to the collections. Keep Floral List in the masthead. On phones, frame the jar and window together and set the headline below the photograph.
+- **Collections** — Show full arrangements for the three signature photographs and botanical details for the four seasonal studies. Keep preorder and fulfillment dates separate. Each photograph opens a keyboard-accessible full-size gallery. On phones, center one signature study at a time with native swipe, arrow buttons and a position count. Pair seasonal edits in two columns. Reveal the section navigation as the hero scrolls away. Respect reduced motion for the galleries, navigation and calendar. Imagery is illustrative.
 - **Calendar** — Start with seven preorders. Retain Signature, Edits and All dates. Expand each row for the other milestone and a link to the collection. Desktop uses a sticky companion image and phones show the image within the expanded row.
-- **Studio** — Pair Brooke’s note with cut stems on worn wood. Transition to the Floral List with a wide, flat South Plains horizon, cotton rows, low brush and distant utility poles. All three images are original AI-generated illustrations.
-- **Floral List** — Preserve the existing local-only form and January offer behavior. No email integration is configured.
+- **Studio** — Pair Brooke’s note with cut stems on worn wood. Introduce the studio after the calendar with the wide South Plains horizon. Keep the founder’s note between the landscape and worktable on phones. All three images are original AI-generated illustrations.
+- **Floral List** — Unify the form and footer on espresso with warm ivory type. Preserve the existing local-only form and January offer behavior. No email integration is configured.
 
 ## Maintenance
 

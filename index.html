@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Geist:wght@400..600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
   <link href="assets/vercel-brand.css?v=5" rel="stylesheet">
-  <link href="styles.css?v=13" rel="stylesheet">
+  <link href="styles.css?v=14" rel="stylesheet">
 </head>
 <body class="vbg-report vbg-custom-page">
   <a class="vbg-skip-link" href="#main">Skip to content</a>
@@ -45,14 +45,15 @@
           <a href="#signature">Collections</a>
           <a href="#calendar">Calendar</a>
           <a href="#studio">Studio</a>
+          <a href="#floral-list">Floral List</a>
         </nav>
       </header>
       <div class="vbg-custom-hero-copy">
+        <p class="vbg-custom-opening">Opening in 2027</p>
         <h1 id="hero-heading">Seasonal <span>flowers for</span><br> <em>West Texas.</em></h1>
-        <a class="vbg-custom-pill" href="#floral-list">Join the Floral List</a>
+        <a class="vbg-custom-pill" href="#signature">View collections ↓</a>
       </div>
     </section>
-    <p class="vbg-custom-opening"><span>Stanton, Texas</span> <span>Opening 2027</span></p>
 
     <nav class="vbg-custom-jumps" aria-label="Jump to section" hidden>
       <a href="#signature">Collections</a>
@@ -64,8 +65,8 @@
 
     <section id="signature" class="vbg-custom-container" aria-labelledby="signature-heading">
       <div class="vbg-custom-heading">
-        <h2 id="signature-heading">Signature Collections</h2>
-        <a href="#calendar">2027 Calendar ↓</a>
+        <h2 id="signature-heading">Signature <em>Collections</em></h2>
+        <p>For Valentine’s Day, Mother’s Day and the holidays.</p>
       </div>
       <div id="signature-grid" class="vbg-custom-gallery" role="group" aria-labelledby="signature-heading">
         <article id="love-letter">
@@ -96,8 +97,8 @@
 
     <section id="edits" class="vbg-custom-container" aria-labelledby="edits-heading">
       <div class="vbg-custom-heading">
-        <h2 id="edits-heading">Seasonal Edits</h2>
-        <p>One flower, at the height of its season.</p>
+        <h2 id="edits-heading">Seasonal <em>Edits</em></h2>
+        <p>One flower at the height of its season.</p>
       </div>
       <div id="edits-grid" class="vbg-custom-gallery">
         <article id="ranunculus-edit">
@@ -125,7 +126,7 @@
           <small>Pickup &amp; delivery <span>September 10–11</span></small>
         </article>
       </div>
-      <p class="vbg-custom-caption">Floral studies for the season. Actual stems vary with availability in West Texas.</p>
+      <p class="vbg-custom-caption">Actual stems vary with availability. <a href="#calendar">View the 2027 calendar ↓</a></p>
     </section>
 
     <dialog class="vbg-custom-viewer" aria-labelledby="study-heading">
@@ -144,7 +145,7 @@
     <section id="calendar" aria-labelledby="calendar-heading">
       <div class="vbg-custom-container vbg-custom-almanac">
         <div>
-          <h2 id="calendar-heading">The 2027 Calendar</h2>
+          <h2 id="calendar-heading">The 2027 <em>Calendar</em></h2>
           <div class="vbg-custom-filters" role="group" aria-label="Filter 2027 floral calendar" hidden>
             <button type="button" data-filter="preorder" aria-pressed="true">Preorders</button>
             <button type="button" data-filter="signature" aria-pressed="false">Signature</button>
@@ -164,25 +165,26 @@
       </div>
     </section>
 
+    <img class="vbg-custom-plains" src="assets/south-plains.webp" alt="Rows of cotton and low brush beneath the wide sky of the Permian Basin." width="2172" height="724" loading="lazy">
+
     <section id="studio" aria-labelledby="studio-heading">
       <div class="vbg-custom-container vbg-custom-worktable">
         <img src="assets/cut-stems.webp" loading="lazy" width="1122" height="1402"
           alt="Freshly cut blush ranunculus and burgundy cosmos beside a galvanized bucket on a worn wooden table.">
         <div>
           <p>Stanton, Texas · Permian Basin</p>
-          <h2 id="studio-heading">From the studio</h2>
+          <h2 id="studio-heading">From the <em>studio</em></h2>
           <blockquote>“With a background in floral design and a decade spent in the world of weddings and events, flowers have always held a special place in my heart. Luxton Floral Co. is a return to that creative passion and the beginning of something I’ve dreamed of building as my own.”</blockquote>
           <a class="vbg-custom-credit" href="https://www.instagram.com/luxtonfloralco/p/DgeMNWcxStg/" target="_blank" rel="noopener noreferrer">Brooke Luxton ↗</a>
-          <a class="vbg-custom-pill" href="#floral-list">Join the Floral List</a>
+          <a class="vbg-custom-studio-link" href="#floral-list">Join the Floral List ↓</a>
         </div>
       </div>
-      <img class="vbg-custom-plains" src="assets/south-plains.webp" alt="Rows of cotton and low brush beneath the wide sky of the Permian Basin." width="2172" height="724" loading="lazy">
     </section>
 
     <section id="floral-list" aria-labelledby="floral-list-heading">
       <div class="vbg-custom-container vbg-custom-grid">
         <div>
-          <h2 id="floral-list-heading">The Floral List</h2>
+          <h2 id="floral-list-heading">The Floral <em>List</em></h2>
           <p>A note from our Stanton studio when a collection opens for preorder.</p>
         </div>
         <div class="vbg-custom-form-box">
@@ -320,14 +322,14 @@
 
       function setupMobileNavigation() {
         const jumps = document.querySelector(".vbg-custom-jumps");
-        const header = document.querySelector(".vbg-custom-hero header");
+        const hero = document.querySelector(".vbg-custom-hero");
         const links = Array.from(jumps.querySelectorAll("a"));
         const sections = links.map(link => document.querySelector(link.hash));
         const mobile = matchMedia("(max-width: 760px), (max-height: 500px) and (max-width: 950px)");
 
         let current = -1;
         function update() {
-          const hidden = !mobile.matches || header.getBoundingClientRect().bottom > 0;
+          const hidden = !mobile.matches || hero.getBoundingClientRect().bottom > 54;
           if (hidden !== jumps.hidden) jumps.hidden = hidden;
           if (jumps.hidden) return;
           const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
